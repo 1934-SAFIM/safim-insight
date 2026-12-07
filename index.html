@@ -24,7 +24,7 @@
    PICTURE: card con il risultato del mese e grafico mensile reale vs budget.
    COLOUR+TYPE: notte blu SAFIM, azzurro #00afec come accento, verde/rosso solo per scostamenti; Open Sans.
    LAYOUT: barra in alto, contenuto a card, barra comandi in basso a 5 voci. */
-:root{--bg1:#0a1530;--bg2:#10295a;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.09);--ink:#f3f6fb;--mute:#9fb0cc;--acc:#00afec;--acc2:#83d0f5;--pos:#3ddc97;--neg:#ff6b7a;--nav:#0b1633;--c-a:#00afec;--c-a2:rgba(131,208,245,.45);--c-b:#f6c453;--c-h:#9fb0cc;--c-ax:#7f8fac;--c-tx:#fff;--c-zero:rgba(255,255,255,.18);--c-dot:#0a1530;--chip:rgba(255,255,255,.08);--agg-bg:rgba(246,196,83,.16);--agg:#f6c453}
+:root{--bg1:#0a1530;--bg2:#10295a;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.09);--ink:#f3f6fb;--mute:#9fb0cc;--acc:#00afec;--acc2:#83d0f5;--pos:#3ddc97;--neg:#ff6b7a;--nav:#0b1633;--c-a:#00afec;--c-a2:rgba(131,208,245,.45);--c-b:#f6c453;--c-h:#9fb0cc;--c-ax:#7f8fac;--c-tx:#fff;--c-zero:rgba(255,255,255,.18);--c-dot:#0a1530;--chip:rgba(255,255,255,.08);--agg-bg:rgba(246,196,83,.16);--agg:#f6c453;--c-spark:#83d0f5;--c-dotm:#f6c453;--on-acc:#04203a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font:15px/1.45 'Open Sans',system-ui,sans-serif;color:var(--ink);background:#050b1a}
@@ -139,7 +139,7 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 @keyframes rin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .note{font-size:11.5px;color:var(--mute);text-align:center;margin:6px 0 0}
 /* TEMA EXCEL: stessi colori del foglio P&L (#AA9A72, #DCBD7E, #FFFFE1, grigi) */
-.phone.th-xl{--bg1:#ebe7dc;--bg2:#f6f4ee;--card:#fff;--line:#e2dccd;--ink:#1f1f1f;--mute:#6e6859;--acc:#AA9A72;--acc2:#7d6c43;--pos:#2e8b57;--neg:#c0392b;--c-a:#8c7a4e;--c-a2:rgba(170,154,114,.5);--c-b:#c99a2e;--c-h:#a6a6a6;--c-ax:#8f897a;--c-tx:#1f1f1f;--c-zero:rgba(0,0,0,.18);--c-dot:#fff;--chip:#f1ede3;--agg-bg:#595959;--agg:#fff;color:var(--ink);background:linear-gradient(180deg,var(--bg2),var(--bg1))}
+.phone.th-xl{--bg1:#ebe7dc;--bg2:#f6f4ee;--card:#fff;--line:#e2dccd;--ink:#1f1f1f;--mute:#6e6859;--acc:#AA9A72;--acc2:#7d6c43;--pos:#2e8b57;--neg:#c0392b;--c-a:#8c7a4e;--c-a2:rgba(170,154,114,.5);--c-b:#c99a2e;--c-h:#a6a6a6;--c-ax:#8f897a;--c-tx:#1f1f1f;--c-zero:rgba(0,0,0,.18);--c-dot:#fff;--chip:#f1ede3;--agg-bg:#595959;--agg:#fff;--c-spark:#3d3a33;--c-dotm:#b8955a;--on-acc:#fff;color:var(--ink);background:linear-gradient(180deg,var(--bg2),var(--bg1))}
 .phone.th-xl .top{background:#595959;color:#fff;padding-bottom:12px;margin-bottom:12px}
 .phone.th-xl .top .icobtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
 .phone.th-xl .card,.phone.th-xl .kpi{backdrop-filter:none;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -159,6 +159,28 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .phone.th-xl nav button{color:#d9d4c7}.phone.th-xl nav button.on{color:#fff}.phone.th-xl nav button.on svg{color:#DCBD7E}
 .phone.th-xl .sheet{background:#fff}.phone.th-xl .sheet .grab{background:#d6d0c2}
 .phone.th-xl .xl-wrap{box-shadow:0 0 0 1px #e2dccd}
+/* HOME */
+.hb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:2px 0 12px}
+.badge{background:var(--chip);color:var(--acc2);font-weight:700;font-size:11px;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.hl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin:0 2px 6px}
+.hcdc{width:100%;flex:none;margin-bottom:12px}
+.mstrip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}.mstrip::-webkit-scrollbar{display:none}
+.mstrip button{flex:none;height:36px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px 'Open Sans';cursor:pointer}
+.mstrip button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.mstrip button.fut{opacity:.45;cursor:default}
+.carw{position:relative;margin:2px -16px 6px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 16px 4px;scroll-padding:0 16px}.car::-webkit-scrollbar{display:none}
+.kc{flex:0 0 86%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:20px;padding:16px 16px 12px}
+.kl{font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--mute);text-transform:uppercase}
+.kv2{font-size:34px;font-weight:700;line-height:1.1;margin:8px 0 2px;white-space:nowrap;letter-spacing:-.3px}
+.ks{font-size:13px;color:var(--mute);margin-bottom:10px}
+.kc .row{gap:6px}.kc .pill{font-size:12.5px}
+.sp{position:relative;height:54px;margin-top:12px}.spark{width:100%;height:54px;display:block;overflow:visible}
+.sdot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--c-dotm);box-shadow:0 0 0 2px var(--card)}
+.cara{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:700 20px/30px 'Open Sans';cursor:pointer;padding:0}
+.cara.l{left:6px}.cara.r{right:6px}
+@media (hover:none){.cara{display:none}}
+.cdots{display:flex;justify-content:center;gap:6px;margin:4px 0 14px}.cdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.cdots i.on{background:var(--acc);width:16px;border-radius:3px}
 /* ASPETTO (come Impostazioni iPhone) */
 .appear{padding:16px 16px 12px}
 .ap-h{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 2px 12px}
@@ -220,7 +242,7 @@ main,.xl-wrap{overscroll-behavior:contain}
 <div class="phone intro" id="app">
   <header class="top">
     <img class="logo" alt="SAFIM" src="logo.png">
-    <h1 id="title">Inizio</h1>
+    <h1 id="title">Home</h1>
     <button class="icobtn" id="btnRefresh" aria-label="Aggiorna"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
   </header>
   <div class="filters" id="filters">
@@ -229,7 +251,7 @@ main,.xl-wrap{overscroll-behavior:contain}
   </div>
   <main id="main"></main>
   <nav id="nav">
-    <button data-t="home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11h2.8v9h5.2v-5.5h3V20h5.2v-9h2.8z"/></svg>Inizio</button>
+    <button data-t="home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11h2.8v9h5.2v-5.5h3V20h5.2v-9h2.8z"/></svg>Home</button>
     <button data-t="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M3.5 14h17M10 9v11"/></svg>Conto ec.</button>
     <button data-t="siti"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Siti</button>
     <button data-t="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/><path d="M15 6h5v5"/></svg>Andamento</button>
@@ -274,7 +296,7 @@ const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 const AGG=['MLI GROUP','SAFIM','TRASPORTI','MAGAZZINO','MLI'];
 const S={tab:'home',cdc:D.cdc[0],m:D.last,ceMode:'M',ceCmp:'B',ceView:'app',trendV:60500,det:'full'};
 try{S.det=localStorage.getItem('si_det')||'full'}catch(e){}
-S.theme='blu';try{S.theme=localStorage.getItem('si_theme')||'blu'}catch(e){}
+S.per='M';S.theme='blu';try{S.theme=localStorage.getItem('si_theme')||'blu'}catch(e){}
 const mqLight=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 const themeEff=()=>S.theme==='auto'?(mqLight&&mqLight.matches?'xl':'blu'):S.theme;
 const setTheme=v=>{S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}};
@@ -295,8 +317,8 @@ const nice=c=>{const m=c.match(/^(\d+)\s*-\s*(.+)$/);return m?m[2].replace(/\w\S
 
 function header(){
   $('lblCdc').textContent=nice(S.cdc);$('lblMese').textContent=MESI[S.m-1];
-  $('title').textContent={home:'Inizio',ce:'Conto economico',siti:'Siti',trend:'Andamento',prof:'Profilo'}[S.tab];
-  $('filters').style.display=S.tab==='prof'?'none':'flex';
+  $('title').textContent={home:'Home',ce:'Conto economico',siti:'Siti',trend:'Andamento',prof:'Profilo'}[S.tab];
+  $('filters').style.display=(S.tab==='prof'||S.tab==='home')?'none':'flex';
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
 }
 
@@ -314,19 +336,39 @@ function barChart(code,cdc){
 }
 
 function vHome(){
-  const c=S.cdc,m=S.m;
-  const e=val('A',c,m,60500),eb=val('B',c,m,60500),eh=val('H',c,m,60500);
-  const k=[['Ricavi del mese',10000,false],['EBITDA del mese',60099,false],['Ricavi YtD',10000,true],['EBIT YtD',60500,true]];
+  const c=S.cdc,m=S.m,P=S.per||'M',last=D.last,MS=MESI.map(x=>x.slice(0,3));
+  const monthly=code=>Array.from({length:12},(_,k)=>k<last?val('A',c,k+1,code):null);
+  const budget=code=>Array.from({length:12},(_,k)=>val('B',c,k+1,code));
+  const amount=code=>P==='M'?val('A',c,m,code):P==='Y'?val('A',c,m,code,1):val('A',c,last,code,1)+budget(code).slice(last).reduce((a,b)=>a+b,0);
+  const cmp=code=>{ if(P==='M'){return m>1?{v:val('A',c,m-1,code),l:'vs '+MS[m-2]}:{v:val('H',c,12,code),l:'vs Dic 2025'}}
+    if(P==='Y')return {v:val('H',c,m,code,1),l:'vs '+(m>1?'Gen–'+MS[m-1]:'Gen')+' 2025'};
+    return {v:budget(code).reduce((a,b)=>a+b,0),l:'vs Budget'} };
+  const per=P==='M'?MESI[m-1]:P==='Y'?(m>1?'Gen–'+MS[m-1]:'Gennaio')+' 2026':'Anno 2026 · stima';
+  const rv=amount(10000);
+  const K=[[10000,'Ricavi operativi'],[60099,'EBITDA'],[60500,'EBIT'],[80199,'Utile ante imposte']];
+  const spark=code=>{const A=monthly(code),B=budget(code),W=300,H=54,p=5;
+    const all=[...A.filter(x=>x!==null),...B.slice(last)];const mx=Math.max(...all),mn=Math.min(...all),r=(mx-mn)||1;
+    const x=i=>p+i*(W-2*p)/11,y=v=>p+(H-2*p)*(mx-v)/r;
+    const solid=A.map((v,i)=>v===null?null:`${x(i)},${y(v)}`).filter(Boolean).join(' ');
+    const fut=last<12?[`${x(last-1)},${y(A[last-1])}`,...B.slice(last).map((v,k)=>`${x(last+k)},${y(v)}`)].join(' '):'';
+    const sel=P==='A'?last:m;
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${solid}" style="stroke:var(--c-spark)" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${fut?`<polyline points="${fut}" style="stroke:var(--c-spark)" fill="none" stroke-width="2.2" stroke-dasharray="3 4" opacity=".7" vector-effect="non-scaling-stroke"/>`:''}<line x1="0" x2="${W}" y1="${H-1}" y2="${H-1}" style="stroke:var(--line)" vector-effect="non-scaling-stroke"/></svg><i class="sdot" style="left:${x(sel-1)/W*100}%;top:${y(A[sel-1])/H*100}%"></i>`};
+  const card=([code,l],i)=>{const a=amount(code),cp=cmp(code),d=a-cp.v,pc=cp.v?d/Math.abs(cp.v)*100:0,cls=d>=0?'pos':'neg';
+    const sub=code===10000?per:'Margine '+(rv?(a/rv*100).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'-');
+    return `<div class="kc"><div class="kl">${l}</div><div class="kv2">${keur(a)}</div><div class="ks">${sub}</div>
+    <div class="row"><span class="pill ${cls}">${d>=0?'▲':'▼'} ${d>=0?'+':''}${keur(d)} ${cp.l}</span><span class="pill ${cls}">${fp(pc)}</span></div>
+    <div class="sp">${spark(code)}</div></div>`};
   const sites=D.cdc.filter(x=>!AGG.includes(x)&&D.data.A[x]).map(x=>({c:x,d:val('A',x,m,60500)-val('B',x,m,60500),e:val('A',x,m,60500)})).sort((a,b)=>b.d-a.d);
-  const best=sites.slice(0,2),worst=sites.slice(-2).reverse();
-  return `<div class="card hero"><h2>Reddito operativo (EBIT) · ${MESI[m-1]}</h2><div class="big">${eur(e)} €</div>
-  <div class="row">${pill(e-eb,eb)}<span class="pill" style="background:var(--chip);color:var(--mute)">vs budget ${keur(eb)}</span></div>
-  <div class="row" style="margin-top:8px">${pill(e-eh,eh)}<span class="pill" style="background:var(--chip);color:var(--mute)">vs ${MESI[m-1].toLowerCase()} 2025</span></div></div>
-  <div class="grid">${k.map(([l,code,y])=>{const a=val('A',c,m,code,y),b=val('B',c,m,code,y);return `<div class="kpi"><div class="l">${l}</div><div class="v">${keur(a)}</div>${pill(a-b,b,'p')}</div>`}).join('')}</div>
-  <div class="card"><div class="sec" style="margin:0 0 8px"><h3>EBIT mese per mese</h3><a data-go="trend">Dettaglio</a></div>${barChart(60500,c)}</div>
-  <div class="sec"><h3>Siti rispetto al budget</h3><a data-go="siti">Tutti</a></div>
-  <div class="card list">${[...best,...worst].map(s=>`<div class="it" data-cdc="${esc(s.c)}"><div class="av">${esc(initials(s.c))}</div><div class="n"><b>${esc(nice(s.c))}</b><small>EBIT ${keur(s.e)}</small></div><div class="r">${pill(s.d,0)}</div></div>`).join('')}</div>
-  <p class="note">Dati aggiornati a ${MESI[D.last-1].toLowerCase()} 2026</p>`;
+  const best=sites.slice(0,2),worst=sites.slice(-2).reverse(),show=sites.length>4?[...best,...worst]:sites;
+  return `<div class="hb"><span class="badge">DATI AGGIORNATI</span><span>a ${MESI[last-1].toLowerCase()} 2026</span></div>
+  <div class="hl">CENTRO</div><button class="chip hcdc" data-act="cdc"><span><b>${esc(nice(c))}</b></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="hl">MESE</div><div class="mstrip">${MS.map((n,k)=>k<last?`<button data-m="${k+1}" class="${k+1===m?'on':''}">${n}</button>`:`<button class="fut" disabled>${n}*</button>`).join('')}</div>
+  <div class="hl">PERIODO</div><div class="seg" id="segPer">${[['M','Mese'],['Y','Progressivo'],['A','Anno']].map(([k,l])=>`<button data-v="${k}" class="${P===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="carw"><button class="cara l" data-car="-1" aria-label="Precedente">‹</button><div class="car" id="car">${K.map(card).join('')}</div><button class="cara r" data-car="1" aria-label="Successivo">›</button></div>
+  <div class="cdots">${K.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+  ${P==='A'?`<p class="note" style="margin:-4px 0 10px">Stima anno = consuntivo gen–${MS[last-1].toLowerCase()} + budget ${MS[last]?MS[last].toLowerCase()+'–dic':''} (*)</p>`:''}
+  ${show.length?`<div class="sec"><h3>Siti rispetto al budget · ${MESI[m-1]}</h3><a data-go="siti">Tutti</a></div>
+  <div class="card list">${show.map(s=>`<div class="it" data-cdc="${esc(s.c)}"><div class="av">${esc(initials(s.c))}</div><div class="n"><b>${esc(nice(s.c))}</b><small>EBIT ${keur(s.e)}</small></div><div class="r">${pill(s.d,0)}</div></div>`).join('')}</div>`:''}`;
 }
 
 function vCe(){
@@ -387,7 +429,9 @@ function vProf(){
   <button class="btn" id="btnIntro" style="margin-bottom:10px">Rivedi l'animazione di apertura</button><button class="btn" id="btnEsci">Esci</button><p class="note">SAFIM Insight · uso interno riservato</p>`;
 }
 
-function render(){header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0}
+function afterHome(){const st=document.querySelector('.mstrip');const on=st&&st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.clientWidth/2;
+  const car=$('car');if(car)car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/(car.scrollWidth-car.clientWidth||1)*3);document.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true})}
+function render(){header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0;if(S.tab==='home')afterHome()}
 
 function sheet(title,opts,cur,cb){$('sheetTitle').textContent=title;$('sheetOpts').innerHTML=opts.map(o=>`<div class="o ${o.v==cur?'on':''}" data-v="${esc(o.v)}"><span>${esc(o.l)}</span><small>${esc(o.s||'')}</small></div>`).join('');
   $('sheet').classList.add('open');$('sheetBg').classList.add('open');$('sheetOpts').onclick=e=>{const o=e.target.closest('.o');if(!o)return;cb(o.dataset.v);close()}}
@@ -405,8 +449,11 @@ $('main').onclick=e=>{
   if(e.target.closest('#swAuto')){setTheme(S.theme==='auto'?themeEff():'auto');render();$('main').scrollTop=$('main').scrollHeight;return}
   const g=e.target.closest('[data-go]');if(g){S.tab=g.dataset.go;render();return}
   const it=e.target.closest('[data-cdc]');if(it){S.cdc=it.dataset.cdc;S.tab='ce';render();return}
+  if(e.target.closest('[data-act="cdc"]')){$('chipCdc').onclick();return}
+  const mb=e.target.closest('[data-m]');if(mb){S.m=+mb.dataset.m;render();return}
+  const cb=e.target.closest('[data-car]');if(cb){const car=$('car');car.scrollBy({left:+cb.dataset.car*car.clientWidth*.86,behavior:'smooth'});return}
   const sb=e.target.closest('.seg button');if(!sb)return;const id=sb.parentNode.id,v=sb.dataset.v;
-  if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}else if(id==='segTheme'){S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}}
+  if(id==='segPer'){S.per=v}else if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}else if(id==='segTheme'){S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}}
   render()};
 
 render();
