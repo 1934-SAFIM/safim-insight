@@ -24,7 +24,7 @@
    PICTURE: card con il risultato del mese e grafico mensile reale vs budget.
    COLOUR+TYPE: notte blu SAFIM, azzurro #00afec come accento, verde/rosso solo per scostamenti; Open Sans.
    LAYOUT: barra in alto, contenuto a card, barra comandi in basso a 5 voci. */
-:root{--bg1:#0a1530;--bg2:#10295a;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.09);--ink:#f3f6fb;--mute:#9fb0cc;--acc:#00afec;--acc2:#83d0f5;--pos:#3ddc97;--neg:#ff6b7a;--nav:#0b1633}
+:root{--bg1:#0a1530;--bg2:#10295a;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.09);--ink:#f3f6fb;--mute:#9fb0cc;--acc:#00afec;--acc2:#83d0f5;--pos:#3ddc97;--neg:#ff6b7a;--nav:#0b1633;--c-a:#00afec;--c-a2:rgba(131,208,245,.45);--c-b:#f6c453;--c-h:#9fb0cc;--c-ax:#7f8fac;--c-tx:#fff;--c-zero:rgba(255,255,255,.18);--c-dot:#0a1530;--chip:rgba(255,255,255,.08);--agg-bg:rgba(246,196,83,.16);--agg:#f6c453}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font:15px/1.45 'Open Sans',system-ui,sans-serif;color:var(--ink);background:#050b1a}
@@ -33,7 +33,7 @@ body{font:15px/1.45 'Open Sans',system-ui,sans-serif;color:var(--ink);background
 @media (orientation:landscape) and (max-height:520px){.phone{max-width:none}.top{padding-top:8px;padding-bottom:6px}.filters{padding-bottom:6px}main .seg{display:inline-flex;width:auto;margin:0 6px 8px 0;vertical-align:top}main .seg button{padding:0 14px;height:32px;white-space:nowrap;flex:none}.xl-wrap{max-height:none}}
 @media(min-width:700px) and (min-height:521px){body{display:flex;align-items:center;justify-content:center;padding:24px;background:#dfe5ee}.phone{height:min(900px,calc(100vh - 48px));width:430px;border-radius:44px;box-shadow:0 0 0 10px #0b0f1a,0 30px 60px rgba(10,20,50,.35)}}
 .top{padding:calc(env(safe-area-inset-top) + 14px) 18px 10px;display:flex;align-items:center;gap:12px}
-.top .logo{height:22px}
+.top .logo{height:30px}
 .top h1{font-size:19px;font-weight:700;margin:0;flex:1;text-align:center}
 .icobtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .filters{display:flex;gap:8px;padding:0 18px 12px}
@@ -138,6 +138,50 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .phone.reveal main,.phone.reveal .top,.phone.reveal .filters,.phone.reveal nav{animation:rin .6s ease both}
 @keyframes rin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .note{font-size:11.5px;color:var(--mute);text-align:center;margin:6px 0 0}
+/* TEMA EXCEL: stessi colori del foglio P&L (#AA9A72, #DCBD7E, #FFFFE1, grigi) */
+.phone.th-xl{--bg1:#ebe7dc;--bg2:#f6f4ee;--card:#fff;--line:#e2dccd;--ink:#1f1f1f;--mute:#6e6859;--acc:#AA9A72;--acc2:#7d6c43;--pos:#2e8b57;--neg:#c0392b;--c-a:#8c7a4e;--c-a2:rgba(170,154,114,.5);--c-b:#c99a2e;--c-h:#a6a6a6;--c-ax:#8f897a;--c-tx:#1f1f1f;--c-zero:rgba(0,0,0,.18);--c-dot:#fff;--chip:#f1ede3;--agg-bg:#595959;--agg:#fff;color:var(--ink);background:linear-gradient(180deg,var(--bg2),var(--bg1))}
+.phone.th-xl .top{background:#595959;color:#fff;padding-bottom:12px;margin-bottom:12px}
+.phone.th-xl .top .icobtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+.phone.th-xl .card,.phone.th-xl .kpi{backdrop-filter:none;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.phone.th-xl .hero{background:#FFFFE1;border-color:#DCBD7E}
+.phone.th-xl .hero h2{color:#7d6c43}
+.phone.th-xl .pill.pos{background:rgba(46,139,87,.12)}.phone.th-xl .pill.neg{background:rgba(192,57,43,.1)}
+.phone.th-xl .av{background:rgba(170,154,114,.2);color:#6b5b33}
+.phone.th-xl .seg{background:#ece7da}
+.phone.th-xl .seg button.on{background:#AA9A72;color:#fff}
+.phone.th-xl .ce td{border-bottom-color:#eee8d9}
+.phone.th-xl .ce td:first-child{color:#333}
+.phone.th-xl .ce th{background:#AA9A72;color:#fff;border-bottom:0}
+.phone.th-xl .ce tr.t td{background:rgba(220,189,126,.35);color:#1f1f1f}
+.phone.th-xl .ce tr.k td{background:#595959;color:#fff}
+.phone.th-xl .ce tr.k td.p,.phone.th-xl .ce tr.k td.m{color:#fff}
+.phone.th-xl nav{background:#595959;border-top-color:#595959}
+.phone.th-xl nav button{color:#d9d4c7}.phone.th-xl nav button.on{color:#fff}.phone.th-xl nav button.on svg{color:#DCBD7E}
+.phone.th-xl .sheet{background:#fff}.phone.th-xl .sheet .grab{background:#d6d0c2}
+.phone.th-xl .xl-wrap{box-shadow:0 0 0 1px #e2dccd}
+/* ASPETTO (come Impostazioni iPhone) */
+.appear{padding:16px 16px 12px}
+.ap-h{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 2px 12px}
+.ap-opts{display:flex;justify-content:space-around;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ap{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:600 13.5px 'Open Sans';cursor:pointer;padding:0}
+.mini{position:relative;width:66px;height:118px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(127,127,127,.35)}
+.mini i{position:absolute;left:7px;right:7px;border-radius:3px}
+.mini .mt{top:0;left:0;right:0;height:16px;border-radius:0}
+.mini .mh{top:22px;height:24px;border-radius:5px}
+.mini .mk{top:52px;width:23px;height:22px;border-radius:5px}.mini .mk+.mk{left:auto}
+.mini .mn{bottom:0;left:0;right:0;height:14px;border-radius:0}
+.mini-blu{background:linear-gradient(180deg,#10295a,#0a1530)}
+.mini-blu .mt{background:transparent}.mini-blu .mh{background:rgba(0,175,236,.45)}.mini-blu .mk{background:rgba(255,255,255,.14)}.mini-blu .mn{background:#0b1633;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.mini-xl{background:#f3f0e8}
+.mini-xl .mt{background:#595959}.mini-xl .mh{background:#FFFFE1;box-shadow:inset 0 0 0 1px #DCBD7E}.mini-xl .mk{background:#fff;box-shadow:inset 0 0 0 1px #e2dccd}.mini-xl .mn{background:#595959}
+.ck{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(127,127,127,.6);display:block;position:relative}
+.ck.on{background:var(--acc);box-shadow:none}
+.ck.on::after{content:"";position:absolute;left:7.5px;top:4px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.ap-auto{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 4px;font-size:15px}
+.sw{width:51px;height:31px;border-radius:16px;border:0;background:rgba(127,127,127,.35);position:relative;cursor:pointer;transition:background .2s;padding:0}
+.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:#34c759}.sw.on i{left:22px}
+.ap-note{display:block;color:var(--mute);font-size:11.5px;margin:2px 2px 0}
 /* niente "tira giu per aggiornare": lo scorrimento resta dentro l'app */
 html,body{overscroll-behavior:none}
 main,.xl-wrap{overscroll-behavior:contain}
@@ -160,7 +204,7 @@ main,.xl-wrap{overscroll-behavior:contain}
 }
 .gate{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;background:radial-gradient(120% 70% at 70% 10%,#1d4a8f 0%,transparent 60%),linear-gradient(180deg,#10295a,#0a1530 60%)}
 .gate.on{display:flex}
-.gate .gl{height:40px;margin-bottom:2px}
+.gate .gl{height:58px;margin-bottom:4px}
 .gate .gi{font:700 13px 'Open Sans';letter-spacing:6px;color:var(--acc2);margin-bottom:26px}
 .gate h2{font-size:19px;margin:0}
 .gate p{color:var(--mute);margin:0 0 10px;max-width:300px}
@@ -212,7 +256,7 @@ main,.xl-wrap{overscroll-behavior:contain}
       <g transform="translate(256 320) scale(.8) translate(-150 70)">
         <g transform="rotate(-33.5)">
           <g clip-path="url(#sc)"><polygon points="0,-2 266,-11 266,-34 384,0 266,34 266,11 0,2" fill="url(#sg)"/></g>
-          <g class="wm"><image href="logo.png" x="-25" y="-150" width="372" height="99"/></g>
+          <g class="wm"><image href="logo.png" x="-14" y="-218" width="356" height="132"/></g>
         </g>
       </g>
       <text class="ins" x="256" y="560" text-anchor="middle" fill="#cfe6f7" font-family="Open Sans,system-ui,sans-serif" font-size="18" font-weight="600">INSIGHT</text>
@@ -230,6 +274,11 @@ const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 const AGG=['MLI GROUP','SAFIM','TRASPORTI','MAGAZZINO','MLI'];
 const S={tab:'home',cdc:D.cdc[0],m:D.last,ceMode:'M',ceCmp:'B',ceView:'app',trendV:60500,det:'full'};
 try{S.det=localStorage.getItem('si_det')||'full'}catch(e){}
+S.theme='blu';try{S.theme=localStorage.getItem('si_theme')||'blu'}catch(e){}
+const mqLight=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+const themeEff=()=>S.theme==='auto'?(mqLight&&mqLight.matches?'xl':'blu'):S.theme;
+const setTheme=v=>{S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}};
+if(mqLight&&mqLight.addEventListener)mqLight.addEventListener('change',()=>{if(S.theme==='auto')render()});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('it-IT',{maximumFractionDigits:0,useGrouping:'always'});
@@ -256,12 +305,12 @@ function barChart(code,cdc){
   for(let m=1;m<=12;m++){A.push(m<=D.last?val('A',cdc,m,code):null);B.push(val('B',cdc,m,code))}
   const all=[...A.filter(x=>x!==null),...B,0];const mx=Math.max(...all),mn=Math.min(...all);const rng=(mx-mn)||1;
   const y=v=>pl+(H-pb-pl)*(mx-v)/rng;const bw=(W-12)/n;let s='';
-  s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.18)"/>`;
+  s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--c-zero)"/>`;
   for(let i=0;i<n;i++){const x=6+i*bw;
-    if(A[i]!==null){const v=A[i];const y0=y(Math.max(v,0)),h=Math.abs(y(v)-y(0));s+=`<rect x="${x+bw*.18}" y="${y0}" width="${bw*.64}" height="${Math.max(h,1)}" rx="4" fill="${i===S.m-1?'#00afec':'rgba(131,208,245,.45)'}"/>`}
-    s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="10" fill="${i===S.m-1?'#fff':'#7f8fac'}">${MESI[i][0]}</text>`}
-  s+=`<polyline fill="none" stroke="#f6c453" stroke-width="2" stroke-dasharray="4 3" points="${B.map((v,i)=>`${6+i*bw+bw/2},${y(v)}`).join(' ')}"/>`;
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg><div class="legend"><span><i style="background:#00afec"></i>Consuntivo 2026</span><span><i style="background:#f6c453"></i>Budget 2026</span></div>`;
+    if(A[i]!==null){const v=A[i];const y0=y(Math.max(v,0)),h=Math.abs(y(v)-y(0));s+=`<rect x="${x+bw*.18}" y="${y0}" width="${bw*.64}" height="${Math.max(h,1)}" rx="4" style="fill:${i===S.m-1?'var(--c-a)':'var(--c-a2)'}"/>`}
+    s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="10" style="fill:${i===S.m-1?'var(--c-tx)':'var(--c-ax)'}">${MESI[i][0]}</text>`}
+  s+=`<polyline fill="none" style="stroke:var(--c-b)" stroke-width="2" stroke-dasharray="4 3" points="${B.map((v,i)=>`${6+i*bw+bw/2},${y(v)}`).join(' ')}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg><div class="legend"><span><i style="background:var(--c-a)"></i>Consuntivo 2026</span><span><i style="background:var(--c-b)"></i>Budget 2026</span></div>`;
 }
 
 function vHome(){
@@ -271,8 +320,8 @@ function vHome(){
   const sites=D.cdc.filter(x=>!AGG.includes(x)&&D.data.A[x]).map(x=>({c:x,d:val('A',x,m,60500)-val('B',x,m,60500),e:val('A',x,m,60500)})).sort((a,b)=>b.d-a.d);
   const best=sites.slice(0,2),worst=sites.slice(-2).reverse();
   return `<div class="card hero"><h2>Reddito operativo (EBIT) · ${MESI[m-1]}</h2><div class="big">${eur(e)} €</div>
-  <div class="row">${pill(e-eb,eb)}<span class="pill" style="background:rgba(255,255,255,.08);color:var(--mute)">vs budget ${keur(eb)}</span></div>
-  <div class="row" style="margin-top:8px">${pill(e-eh,eh)}<span class="pill" style="background:rgba(255,255,255,.08);color:var(--mute)">vs ${MESI[m-1].toLowerCase()} 2025</span></div></div>
+  <div class="row">${pill(e-eb,eb)}<span class="pill" style="background:var(--chip);color:var(--mute)">vs budget ${keur(eb)}</span></div>
+  <div class="row" style="margin-top:8px">${pill(e-eh,eh)}<span class="pill" style="background:var(--chip);color:var(--mute)">vs ${MESI[m-1].toLowerCase()} 2025</span></div></div>
   <div class="grid">${k.map(([l,code,y])=>{const a=val('A',c,m,code,y),b=val('B',c,m,code,y);return `<div class="kpi"><div class="l">${l}</div><div class="v">${keur(a)}</div>${pill(a-b,b,'p')}</div>`}).join('')}</div>
   <div class="card"><div class="sec" style="margin:0 0 8px"><h3>EBIT mese per mese</h3><a data-go="trend">Dettaglio</a></div>${barChart(60500,c)}</div>
   <div class="sec"><h3>Siti rispetto al budget</h3><a data-go="siti">Tutti</a></div>
@@ -312,31 +361,33 @@ function xlTable(){
 function vSiti(){
   const m=S.m;const L=D.cdc.filter(x=>D.data.A[x]);
   return `<div class="card list">${L.map(x=>{const r=val('A',x,m,10000),e=val('A',x,m,60500),eb=val('B',x,m,60500);const agg=AGG.includes(x);
-    return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="${agg?'background:rgba(246,196,83,.16);color:#f6c453':''}">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?fp(e/r*100).replace('+',''):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb,eb,'p')}</div></div>`}).join('')}</div><p class="note">EBIT del mese e scostamento dal budget · tocca un sito per il conto economico</p>`;
+    return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="${agg?'background:var(--agg-bg);color:var(--agg)':''}">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?fp(e/r*100).replace('+',''):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb,eb,'p')}</div></div>`}).join('')}</div><p class="note">EBIT del mese e scostamento dal budget · tocca un sito per il conto economico</p>`;
 }
 
 function vTrend(){
   const c=S.cdc,code=S.trendV;const opts=[[10000,'Ricavi'],[60099,'EBITDA'],[60500,'EBIT']];
   const A=[],B=[],H=[];for(let m=1;m<=12;m++){A.push(m<=D.last?val('A',c,m,code):null);B.push(val('B',c,m,code));H.push(val('H',c,m,code))}
   const W=360,Hh=220,pb=24,pt=10;const all=[...A.filter(x=>x!==null),...B,...H];const mx=Math.max(...all),mn=Math.min(0,...all);const y=v=>pt+(Hh-pb-pt)*(mx-v)/((mx-mn)||1);const x=i=>14+i*(W-28)/11;
-  const line=(arr,col,dash)=>`<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" points="${arr.map((v,i)=>v===null?'':`${x(i)},${y(v)}`).join(' ')}"/>`;
-  let s=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(255,255,255,.15)"/>`+line(H,'#9fb0cc',true)+line(B,'#f6c453',true)+line(A,'#00afec');
-  A.forEach((v,i)=>{if(v!==null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===S.m-1?5:3}" fill="#00afec" stroke="#0a1530" stroke-width="1.5"/>`});
-  MESI.forEach((mm,i)=>s+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle" font-size="10" fill="#7f8fac">${mm[0]}</text>`);
+  const line=(arr,col,dash)=>`<polyline fill="none" style="stroke:${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" points="${arr.map((v,i)=>v===null?'':`${x(i)},${y(v)}`).join(' ')}"/>`;
+  let s=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--c-zero)"/>`+line(H,'var(--c-h)',true)+line(B,'var(--c-b)',true)+line(A,'var(--c-a)');
+  A.forEach((v,i)=>{if(v!==null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===S.m-1?5:3}" style="fill:var(--c-a);stroke:var(--c-dot)" stroke-width="1.5"/>`});
+  MESI.forEach((mm,i)=>s+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle" font-size="10" style="fill:var(--c-ax)">${mm[0]}</text>`);
   const ya=val('A',c,D.last,code,1),yb=val('B',c,D.last,code,1),yh=val('H',c,D.last,code,1);
   return `<div class="seg" id="segTrend">${opts.map(([k,l])=>`<button data-v="${k}" class="${k===code?'on':''}">${l}</button>`).join('')}</div>
   <div class="card"><h2>${opts.find(o=>o[0]===code)[1]} mese per mese · ${esc(nice(c))}</h2><svg class="chart" style="height:220px" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">${s}</svg>
-  <div class="legend"><span><i style="background:#00afec"></i>2026</span><span><i style="background:#f6c453"></i>Budget</span><span><i style="background:#9fb0cc"></i>2025</span></div></div>
+  <div class="legend"><span><i style="background:var(--c-a)"></i>2026</span><span><i style="background:var(--c-b)"></i>Budget</span><span><i style="background:var(--c-h)"></i>2025</span></div></div>
   <div class="grid"><div class="kpi"><div class="l">Progressivo 2026</div><div class="v">${keur(ya)}</div>${pill(ya-yb,yb,'p')}</div><div class="kpi"><div class="l">Progressivo 2025</div><div class="v">${keur(yh)}</div>${pill(ya-yh,yh,'p')}</div></div>`;
 }
 
 function vProf(){
   return `<div class="card"><div class="prof"><div class="av">${esc(USER.iniziali)}</div><div><b style="font-size:17px">${esc(USER.nome)}</b><br><small style="color:var(--mute)">${esc(USER.email)}</small></div></div></div>
   <div class="card"><div class="kv" style="border-top:0"><span>Ruolo</span><b>${esc(USER.ruolo)}</b></div><div class="kv"><span>Siti visibili</span><b>${USER.siti==='TUTTI'?'Tutti':esc(USER.siti.map(nice).join(', '))}</b></div><div class="kv"><span>Dati aggiornati a</span><b>${MESI[D.last-1]} 2026</b></div><div class="kv"><span>Accesso</span><b>Account Microsoft aziendale</b></div></div>
+  <div class="card appear"><div class="ap-h">ASPETTO</div><div class="ap-opts">${[['blu','Blu SAFIM'],['xl','Excel']].map(([k,l])=>`<button class="ap" data-th="${k}"><div class="mini mini-${k}"><i class="mt"></i><i class="mh"></i><i class="mk"></i><i class="mk"></i><i class="mn"></i></div><span>${l}</span><i class="ck ${themeEff()===k?'on':''}"></i></button>`).join('')}</div>
+  <div class="ap-auto"><span>Automatico</span><button class="sw ${S.theme==='auto'?'on':''}" id="swAuto" aria-label="Automatico"><i></i></button></div><small class="ap-note">Con "Automatico" l'app segue il tema chiaro/scuro del telefono: Excel di giorno, Blu SAFIM con il tema scuro.</small></div>
   <button class="btn" id="btnIntro" style="margin-bottom:10px">Rivedi l'animazione di apertura</button><button class="btn" id="btnEsci">Esci</button><p class="note">SAFIM Insight · uso interno riservato</p>`;
 }
 
-function render(){header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0}
+function render(){header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0}
 
 function sheet(title,opts,cur,cb){$('sheetTitle').textContent=title;$('sheetOpts').innerHTML=opts.map(o=>`<div class="o ${o.v==cur?'on':''}" data-v="${esc(o.v)}"><span>${esc(o.l)}</span><small>${esc(o.s||'')}</small></div>`).join('');
   $('sheet').classList.add('open');$('sheetBg').classList.add('open');$('sheetOpts').onclick=e=>{const o=e.target.closest('.o');if(!o)return;cb(o.dataset.v);close()}}
@@ -350,10 +401,12 @@ let lastO=$('app').clientWidth>=640;window.addEventListener('resize',()=>{const 
 $('main').onclick=e=>{
   if(e.target.closest('#btnIntro')){intro(Promise.resolve());return}
   if(e.target.closest('#btnEsci')){window.__logout();return}
+  const ap=e.target.closest('[data-th]');if(ap){setTheme(ap.dataset.th);render();$('main').scrollTop=$('main').scrollHeight;return}
+  if(e.target.closest('#swAuto')){setTheme(S.theme==='auto'?themeEff():'auto');render();$('main').scrollTop=$('main').scrollHeight;return}
   const g=e.target.closest('[data-go]');if(g){S.tab=g.dataset.go;render();return}
   const it=e.target.closest('[data-cdc]');if(it){S.cdc=it.dataset.cdc;S.tab='ce';render();return}
   const sb=e.target.closest('.seg button');if(!sb)return;const id=sb.parentNode.id,v=sb.dataset.v;
-  if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}
+  if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}else if(id==='segTheme'){S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}}
   render()};
 
 render();
