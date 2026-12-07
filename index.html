@@ -138,6 +138,26 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .phone.reveal main,.phone.reveal .top,.phone.reveal .filters,.phone.reveal nav{animation:rin .6s ease both}
 @keyframes rin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .note{font-size:11.5px;color:var(--mute);text-align:center;margin:6px 0 0}
+/* niente "tira giu per aggiornare": lo scorrimento resta dentro l'app */
+html,body{overscroll-behavior:none}
+main,.xl-wrap{overscroll-behavior:contain}
+/* Vista Excel in orizzontale: tabella a tutta altezza, intestazioni e voci bloccate come "Blocca riquadri" */
+@media (orientation:landscape) and (max-height:520px){
+.phone.xlmode .top{display:none}
+.phone.xlmode .filters{padding-top:calc(env(safe-area-inset-top) + 8px)}
+.phone.xlmode main{display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(env(safe-area-inset-bottom) + 50px)}
+.phone.xlmode .filters{padding-bottom:6px}
+.phone.xlmode .chip{height:34px;font-size:13px}
+.phone.xlmode .segbar{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+.phone.xlmode main .seg{flex:none;margin:0;padding:3px}
+.phone.xlmode main .seg button{height:28px;font-size:12.5px;padding:0 12px}
+.phone.xlmode .xl-wrap{flex:1;min-height:0;max-height:none}
+.phone.xlmode main .note{display:none}
+.phone.xlmode .xl td:first-child,.phone.xlmode .xl th:first-child{max-width:36vw;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 0 #bfbfbf}
+.phone.xlmode nav{padding:4px 6px calc(env(safe-area-inset-bottom) + 4px)}
+.phone.xlmode nav button{flex-direction:row;justify-content:center;gap:6px;padding:6px 0}
+.phone.xlmode nav button svg{width:20px;height:20px}
+}
 .gate{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;background:radial-gradient(120% 70% at 70% 10%,#1d4a8f 0%,transparent 60%),linear-gradient(180deg,#10295a,#0a1530 60%)}
 .gate.on{display:flex}
 .gate .gl{height:40px;margin-bottom:2px}
@@ -263,9 +283,9 @@ function vHome(){
 function vCe(){
   const c=S.cdc,m=S.m,y=S.ceMode==='Y';
   const A=row('A',c,m,y),C=row(S.ceCmp,c,m,y);
-  let h=`<div class="seg" id="segMode"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo gen–${MESI[m-1].slice(0,3).toLowerCase()}</button></div>
+  let h=`<div class="segbar"><div class="seg" id="segMode"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo gen–${MESI[m-1].slice(0,3).toLowerCase()}</button></div>
   <div class="seg" id="segCmp"><button data-v="B" class="${S.ceCmp==='B'?'on':''}">vs Budget</button><button data-v="H" class="${S.ceCmp==='H'?'on':''}">vs 2025</button><button data-v="XL" class="${S.ceView==='xl'?'on':''}">Vista Excel</button></div>
-  ${S.ceView==='xl'?`<div class="seg" id="segDet"><button data-v="short" class="${S.det==='short'?'on':''}">Short · solo totali</button><button data-v="full" class="${S.det==='full'?'on':''}">Full · tutte le voci</button></div>`:''}`;
+  ${S.ceView==='xl'?`<div class="seg" id="segDet"><button data-v="short" class="${S.det==='short'?'on':''}">Short · solo totali</button><button data-v="full" class="${S.det==='full'?'on':''}">Full · tutte le voci</button></div>`:''}</div>`;
   if(S.ceView==='xl')return h+xlTable();
   h+=`<div class="card" style="padding:12px 10px"><table class="ce"><thead><tr><th>Voce</th><th>Reale</th><th>${S.ceCmp==='B'?'Budget':'2025'}</th><th>Scost.</th></tr></thead><tbody>`;
   VOCI.forEach((v,i)=>{if(!v[2]&&!A[i]&&!C[i])return;const d=A[i]-C[i];const key=v[0]===10000||v[0]===60500;
@@ -316,7 +336,7 @@ function vProf(){
   <button class="btn" id="btnIntro" style="margin-bottom:10px">Rivedi l'animazione di apertura</button><button class="btn" id="btnEsci">Esci</button><p class="note">SAFIM Insight · uso interno riservato</p>`;
 }
 
-function render(){header();$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0}
+function render(){header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0}
 
 function sheet(title,opts,cur,cb){$('sheetTitle').textContent=title;$('sheetOpts').innerHTML=opts.map(o=>`<div class="o ${o.v==cur?'on':''}" data-v="${esc(o.v)}"><span>${esc(o.l)}</span><small>${esc(o.s||'')}</small></div>`).join('');
   $('sheet').classList.add('open');$('sheetBg').classList.add('open');$('sheetOpts').onclick=e=>{const o=e.target.closest('.o');if(!o)return;cb(o.dataset.v);close()}}
