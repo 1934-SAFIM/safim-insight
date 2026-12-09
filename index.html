@@ -204,6 +204,16 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .wgrp{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:10px 14px 2px;color:var(--mute)}
 .wgrp.up{color:var(--pos)}.wgrp.dn{color:var(--neg)}
 .av.gp{background:rgba(61,220,151,.14);color:var(--pos)}.av.gn{background:rgba(255,107,122,.14);color:var(--neg)}
+.ahero{border-top:3px solid var(--acc);border-radius:20px}
+.ahero .kv2{margin-bottom:10px}
+.incl{margin-top:12px;font-size:13px;color:var(--ink)}.incl span{color:var(--mute)}
+.it.bar .n{position:relative;padding-bottom:7px}
+.hb2{position:absolute;left:0;bottom:0;height:4px;border-radius:2px;background:var(--acc);opacity:.75;max-width:100%}
+.hb2.neg{background:var(--neg)}
+.it.me{background:rgba(0,175,236,.08)}
+.rk{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--chip);color:var(--mute)}
+.rk.r1{background:var(--acc);color:var(--on-acc)}
+.tp{color:var(--pos)}.tn{color:var(--neg)}
 /* ASPETTO (come Impostazioni iPhone) */
 .appear{padding:16px 16px 12px}
 .ap-h{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 2px 12px}
@@ -275,9 +285,9 @@ main,.xl-wrap{overscroll-behavior:contain}
   <main id="main"></main>
   <nav id="nav">
     <button data-t="home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11h2.8v9h5.2v-5.5h3V20h5.2v-9h2.8z"/></svg>Home</button>
-    <button data-t="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M3.5 14h17M10 9v11"/></svg>Conto ec.</button>
-    <button data-t="siti"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Siti</button>
-    <button data-t="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/><path d="M15 6h5v5"/></svg>Andamento</button>
+    <button data-t="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M3.5 14h17M10 9v11"/></svg>P&amp;L</button>
+    <button data-t="siti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 20.5h18M4.5 20.5v-6h4.5v6M9.75 20.5V8.5h4.5v12M15 20.5v-9h4.5v9"/></svg>Classifica</button>
+    <button data-t="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/><path d="M15 6h5v5"/></svg>Analisi</button>
     <button data-t="prof"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7 8.5-7s7.7 2.4 8.5 7z"/></svg>Profilo</button>
   </nav>
   
@@ -370,7 +380,7 @@ window.__boot=function(D,USER){
 const VOCI=D.voci, CODES=VOCI.map(v=>v[0]), IX=c=>CODES.indexOf(c);
 const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 const AGG=['MLI GROUP','SAFIM','TRASPORTI','MAGAZZINO','MLI'];
-const S={tab:'home',cdc:D.cdc[0],m:D.last,ceMode:'M',ceCmp:'B',ceView:'app',trendV:60500,det:'full'};
+const S={tab:'home',cdc:D.cdc[0],m:D.last,ceMode:'M',ceCmp:'B',ceView:'app',trendV:60500,det:'full',av:30106,aper:'M',apct:false,ck:'ebit',cper:'M',cePct:false};
 try{S.det=localStorage.getItem('si_det')||'full'}catch(e){}
 S.per='M';S.theme='blu';try{S.theme=localStorage.getItem('si_theme')||'blu'}catch(e){}
 const mqLight=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
@@ -393,7 +403,7 @@ const nice=c=>{const m=c.match(/^(\d+)\s*-\s*(.+)$/);return m?m[2].replace(/\w\S
 
 function header(){
   $('lblCdc').textContent=nice(S.cdc);$('lblMese').textContent=MESI[S.m-1];
-  $('title').textContent={home:'Home',ce:'Conto economico',siti:'Siti',trend:'Andamento',prof:'Profilo'}[S.tab];
+  $('title').textContent={home:'Home',ce:'P&L',siti:'Classifica',trend:'Analisi',prof:'Profilo'}[S.tab];
   $('filters').style.display=(S.tab==='prof'||S.tab==='home')?'none':'flex';
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
 }
@@ -409,6 +419,24 @@ function barChart(code,cdc){
     s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="10" style="fill:${i===S.m-1?'var(--c-tx)':'var(--c-ax)'}">${MESI[i][0]}</text>`}
   s+=`<polyline fill="none" style="stroke:var(--c-b)" stroke-width="2" stroke-dasharray="4 3" points="${B.map((v,i)=>`${6+i*bw+bw/2},${y(v)}`).join(' ')}"/>`;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg><div class="legend"><span><i style="background:var(--c-a)"></i>Consuntivo 2026</span><span><i style="background:var(--c-b)"></i>Budget 2026</span></div>`;
+}
+
+const vlab=s=>(s.charAt(0)+s.slice(1).toLowerCase()).replace(/ebitda/i,'EBITDA').replace(/\bebit\b/i,'EBIT');
+const VBASE=code=>{const s=String(code)[0];return s==='3'?10099:s==='4'?20099:10000};
+const BASEL={10099:'ricavi trasporti',20099:'ricavi magazzino',10000:'ricavi operativi'};
+const VGRP=code=>({1:'Ricavi',2:'Ricavi',3:'Costi trasporti',4:'Costi magazzino',5:'Altri costi',6:'Risultato operativo',7:'Gestione finanziaria',8:'Straordinari e utile'})[String(code)[0]]||'';
+const inAggG=(c,x)=>c==='MLI'?/^10\d\d /.test(x):c==='SAFIM'?!/^10\d\d /.test(x):true;
+const pctf=v=>v==null||!isFinite(v)?'-':v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const sgnk=v=>(v>=0?'+':'')+keur(v);
+function lineChart(A,B,H,sel,fmtAx){
+  const W=360,Hh=220,pb=24,pt=12;const all=[...A,...B,...H].filter(v=>v!=null&&isFinite(v));if(!all.length)return '';
+  const mx=Math.max(...all),mn=Math.min(0,...all);const y=v=>pt+(Hh-pb-pt)*(mx-v)/((mx-mn)||1);const x=i=>14+i*(W-28)/11;
+  const line=(arr,col,dash)=>{const pts=arr.map((v,i)=>v==null||!isFinite(v)?null:`${x(i)},${y(v)}`).filter(Boolean).join(' ');return pts?`<polyline fill="none" style="stroke:${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" points="${pts}"/>`:''};
+  let s=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--c-zero)"/>`+line(H,'var(--c-h)',true)+line(B,'var(--c-b)',true)+line(A,'var(--c-a)');
+  A.forEach((v,i)=>{if(v!=null&&isFinite(v))s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===sel-1?5:3}" style="fill:var(--c-a);stroke:var(--c-dot)" stroke-width="1.5"/>`});
+  MESI.forEach((mm,i)=>s+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle" font-size="10" style="fill:var(--c-ax)">${mm[0]}</text>`);
+  s+=`<text x="2" y="${pt+8}" font-size="10" style="fill:var(--c-ax)">${fmtAx(mx)}</text>`;
+  return `<svg class="chart" style="height:220px" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">${s}</svg>`;
 }
 
 function vHome(){
@@ -466,12 +494,14 @@ function vCe(){
   const A=row('A',c,m,y),C=row(S.ceCmp,c,m,y);
   let h=`<div class="segbar"><div class="seg" id="segMode"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo gen–${MESI[m-1].slice(0,3).toLowerCase()}</button></div>
   <div class="seg" id="segCmp"><button data-v="B" class="${S.ceCmp==='B'?'on':''}">vs Budget</button><button data-v="H" class="${S.ceCmp==='H'?'on':''}">vs 2025</button><button data-v="XL" class="${S.ceView==='xl'?'on':''}">Vista Excel</button></div>
+  ${S.ceView!=='xl'?`<div class="seg" id="segPct"><button data-v="V" class="${!S.cePct?'on':''}">Importi k€</button><button data-v="P" class="${S.cePct?'on':''}">% sui ricavi</button></div>`:''}
   ${S.ceView==='xl'?`<div class="seg" id="segDet"><button data-v="short" class="${S.det==='short'?'on':''}">Short · solo totali</button><button data-v="full" class="${S.det==='full'?'on':''}">Full · tutte le voci</button></div>`:''}</div>`;
   if(S.ceView==='xl')return h+xlTable();
-  h+=`<div class="card" style="padding:12px 10px"><table class="ce"><thead><tr><th>Voce</th><th>Reale</th><th>${S.ceCmp==='B'?'Budget':'2025'}</th><th>Scost.</th></tr></thead><tbody>`;
+  const pc=S.cePct,r0=IX(10000),pa=v=>A[r0]?v/A[r0]*100:0,pcm=v=>C[r0]?v/C[r0]*100:0,fpc=v=>v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+  h+=`<div class="card" style="padding:12px 10px"><table class="ce"><thead><tr><th>Voce</th><th>Reale</th><th>${S.ceCmp==='B'?'Budget':'2025'}</th><th>${pc?'Diff. pt':'Scost.'}</th></tr></thead><tbody>`;
   VOCI.forEach((v,i)=>{if(!v[2]&&!A[i]&&!C[i])return;const d=A[i]-C[i];const key=v[0]===10000||v[0]===60500;
-    h+=`<tr class="${v[2]?'t':''} ${key?'k':''}"><td>${esc((v[1].charAt(0)+v[1].slice(1).toLowerCase()).replace(/ebitda/i,'EBITDA').replace(/\bebit\b/i,'EBIT').replace("d'esercizio","d'esercizio"))}</td><td>${kk(A[i])}</td><td>${kk(C[i])}</td><td class="${d>=0?'p':'m'}">${Math.round(d/1000)?(d>0?'+':'')+kk(d):'-'}</td></tr>`});
-  return h+`</tbody></table><p class="note">Importi in migliaia di euro (k€)</p></div>`;
+    h+=`<tr class="${v[2]?'t':''} ${key?'k':''}"><td>${esc((v[1].charAt(0)+v[1].slice(1).toLowerCase()).replace(/ebitda/i,'EBITDA').replace(/\bebit\b/i,'EBIT').replace("d'esercizio","d'esercizio"))}</td>${pc?(()=>{const x1=pa(A[i]),x2=pcm(C[i]),dd=x1-x2;return `<td>${fpc(x1)}%</td><td>${fpc(x2)}%</td><td class="${dd>=0?'p':'m'}">${Math.abs(dd)>=.05?(dd>0?'+':'')+fpc(dd):'-'}</td>`})():`<td>${kk(A[i])}</td><td>${kk(C[i])}</td><td class="${d>=0?'p':'m'}">${Math.round(d/1000)?(d>0?'+':'')+kk(d):'-'}</td>`}</tr>`});
+  return h+`</tbody></table><p class="note">${pc?'Percentuali sui ricavi operativi · differenza in punti percentuali':'Importi in migliaia di euro (k€)'}</p></div>`;
 }
 
 function xlTable(){
@@ -497,18 +527,57 @@ function vSiti(){
 }
 
 function vTrend(){
-  const c=S.cdc,code=S.trendV;const opts=[[10000,'Ricavi'],[60099,'EBITDA'],[60500,'EBIT']];
-  const A=[],B=[],H=[];for(let m=1;m<=12;m++){A.push(m<=D.last?val('A',c,m,code):null);B.push(val('B',c,m,code));H.push(val('H',c,m,code))}
-  const W=360,Hh=220,pb=24,pt=10;const all=[...A.filter(x=>x!==null),...B,...H];const mx=Math.max(...all),mn=Math.min(0,...all);const y=v=>pt+(Hh-pb-pt)*(mx-v)/((mx-mn)||1);const x=i=>14+i*(W-28)/11;
-  const line=(arr,col,dash)=>`<polyline fill="none" style="stroke:${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" points="${arr.map((v,i)=>v===null?'':`${x(i)},${y(v)}`).join(' ')}"/>`;
-  let s=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--c-zero)"/>`+line(H,'var(--c-h)',true)+line(B,'var(--c-b)',true)+line(A,'var(--c-a)');
-  A.forEach((v,i)=>{if(v!==null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===S.m-1?5:3}" style="fill:var(--c-a);stroke:var(--c-dot)" stroke-width="1.5"/>`});
-  MESI.forEach((mm,i)=>s+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle" font-size="10" style="fill:var(--c-ax)">${mm[0]}</text>`);
-  const ya=val('A',c,D.last,code,1),yb=val('B',c,D.last,code,1),yh=val('H',c,D.last,code,1);
-  return `<div class="seg" id="segTrend">${opts.map(([k,l])=>`<button data-v="${k}" class="${k===code?'on':''}">${l}</button>`).join('')}</div>
-  <div class="card"><h2>${opts.find(o=>o[0]===code)[1]} mese per mese · ${esc(nice(c))}</h2><svg class="chart" style="height:220px" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">${s}</svg>
-  <div class="legend"><span><i style="background:var(--c-a)"></i>2026</span><span><i style="background:var(--c-b)"></i>Budget</span><span><i style="background:var(--c-h)"></i>2025</span></div></div>
-  <div class="grid"><div class="kpi"><div class="l">Progressivo 2026</div><div class="v">${keur(ya)}</div>${pill(ya-yb,yb,'p')}</div><div class="kpi"><div class="l">Progressivo 2025</div><div class="v">${keur(yh)}</div>${pill(ya-yh,yh,'p')}</div></div>`;
+  const c=S.cdc,m=S.m,code=S.av,y=S.aper==='Y',pc=S.apct,base=VBASE(code),isR=String(code)[0]<'3';
+  const vv=D.voci.find(v=>v[0]===code)||D.voci[0];const nm=vlab(vv[1]);
+  const g=(sc,x,mm,cum)=>val(sc,x,mm,code,cum),inc=(sc,x,mm,cum)=>{const b=val(sc,x,mm,base,cum);return b?Math.abs(g(sc,x,mm,cum))/Math.abs(b)*100:null};
+  const a=g('A',c,m,y),b=g('B',c,m,y),h=g('H',c,m,y),ia=inc('A',c,m,y),ib=inc('B',c,m,y),ih=inc('H',c,m,y);
+  const perL=y?'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase():MESI[m-1];
+  const neg=(val('B',c,12,code,1)+val('A',c,D.last,code,1))<0;
+  const f=(sc,k)=>pc?inc(sc,c,k+1):(neg?-1:1)*g(sc,c,k+1);
+  const A=[],B=[],H=[];for(let k=0;k<12;k++){A.push(k<D.last?f('A',k):null);B.push(f('B',k));H.push(f('H',k))}
+  const showInc=code!==base;
+  let h2=`<div class="hl">VOCE</div><button class="chip hcdc" data-act="voce"><span><b>${esc(nm)}</b> <small style="color:var(--mute);font-weight:400">· ${VGRP(code)}</small></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="segbar"><div class="seg" id="segAper"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo</button></div>${showInc?`<div class="seg" id="segApct"><button data-v="V" class="${!pc?'on':''}">Importi</button><button data-v="P" class="${pc?'on':''}">% sui ricavi</button></div>`:''}</div>
+  <div class="card ahero"><div class="kl">${esc(nm)} · ${perL} · ${esc(nice(c))}</div><div class="kv2">${keur(a)}</div>
+  <div class="row"><span class="pill ${a-b>=0?'pos':'neg'}">${a-b>=0?'▲':'▼'} ${sgnk(a-b)} vs budget</span><span class="pill ${a-h>=0?'pos':'neg'}">${a-h>=0?'▲':'▼'} ${sgnk(a-h)} vs 2025</span></div>
+  ${showInc?`<div class="incl"><b>${pctf(ia)}</b> dei ${BASEL[base]} <span>· budget ${pctf(ib)} · 2025 ${pctf(ih)}</span></div>`:''}</div>
+  <div class="card"><h2>${pc?'Incidenza sui '+BASEL[base]:'Mese per mese'+(neg?' · costo':'')}</h2>${lineChart(A,B,H,m,pc?pctf:keur)}
+  <div class="legend"><span><i style="background:var(--c-a)"></i>2026</span><span><i style="background:var(--c-b)"></i>Budget</span><span><i style="background:var(--c-h)"></i>2025</span></div></div>`;
+  // ripartizione per sito / confronto tra siti
+  const sites=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]);
+  if(AGG.includes(c)){
+    const L=sites.filter(x=>inAggG(c,x)).map(x=>({x,a:g('A',x,m,y),b:g('B',x,m,y),i:inc('A',x,m,y)})).filter(o=>o.a||o.b).sort((p,q)=>Math.abs(q.a)-Math.abs(p.a));
+    const mx=Math.max(1,...L.map(o=>Math.abs(o.a)));
+    if(!L.length){const acts=['TRASPORTI','MAGAZZINO'].filter(x=>D.data.A[x]&&g('A',x,m,y));if(acts.length)h2+=`<div class="sec"><h3>Per sito</h3></div><div class="card"><p class="wsub" style="margin:0">Questa voce non è ripartita sui singoli siti: è registrata ${acts.map(x=>'su <b>'+esc(nice(x))+'</b> ('+keur(g('A',x,m,y))+')').join(' e ')}.</p></div>`}
+    if(L.length)h2+=`<div class="sec"><h3>Per sito</h3></div><div class="card list">${L.map(o=>`<div class="it bar" data-acdc="${esc(o.x)}"><div class="n"><b>${esc(nice(o.x))}</b><small>${keur(o.a)}${showInc?' · '+pctf(o.i)+' dei '+BASEL[base]:''}</small><i class="hb2" style="width:${Math.abs(o.a)/mx*100}%"></i></div><div class="r">${pill(o.a-o.b,0)}</div></div>`).join('')}</div><p class="note">Scostamento rispetto al budget · tocca un sito per vederne l'analisi</p>`;
+  }else if(showInc){
+    const L=sites.map(x=>({x,i:inc('A',x,m,y)})).filter(o=>o.i!=null&&o.i>0).sort((p,q)=>isR?q.i-p.i:p.i-q.i);
+    const mx=Math.max(1,...L.map(o=>o.i));
+    if(L.length>1)h2+=`<div class="sec"><h3>Confronto con gli altri siti</h3></div><p class="wsub">Incidenza sui ${BASEL[base]} · ${isR?'dal più alto':'dal più basso'}</p><div class="card list">${L.map((o,k)=>`<div class="it bar ${o.x===c?'me':''}" data-acdc="${esc(o.x)}"><div class="rk">${k+1}</div><div class="n"><b>${esc(nice(o.x))}</b><i class="hb2" style="width:${o.i/mx*100}%"></i></div><div class="r"><b>${pctf(o.i)}</b></div></div>`).join('')}</div>`;
+  }
+  return h2;
+}
+
+// CLASSIFICA dei siti
+function vSiti(){
+  const m=S.m,y=S.cper==='Y',k=S.ck;
+  const L0=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]);
+  const eb=(sc,x)=>val(sc,x,m,60500,y),rv=(sc,x)=>val(sc,x,m,10000,y);
+  const MET={ebit:['EBIT',x=>eb('A',x),keur,1],marg:['Margine %',x=>{const r=rv('A',x);return r?eb('A',x)/r*100:null},pctf,1],
+    bud:['vs Budget',x=>eb('A',x)-eb('B',x),sgnk,1],h:['vs 2025',x=>eb('A',x)-eb('H',x),sgnk,1],
+    vet:['Incid. vettori',x=>{const r=val('A',x,m,10099,y);return r?Math.abs(val('A',x,m,30106,y))/r*100:null},pctf,0],
+    pers:['Incid. personale',x=>{const r=rv('A',x);const p=[30101,40101,40102,50101].reduce((s,cc)=>s+val('A',x,m,cc,y),0);return r?Math.abs(p)/r*100:null},pctf,0]};
+  const M=MET[k]||MET.ebit;
+  const L=L0.map(x=>({x,v:M[1](x),e:eb('A',x),r:rv('A',x)})).filter(o=>o.v!=null&&(o.v||o.r)).sort((p,q)=>M[3]?q.v-p.v:p.v-q.v);
+  const mx=Math.max(1e-9,...L.map(o=>Math.abs(o.v)));
+  const hint={ebit:'dal più alto',marg:'dal più alto',bud:'dal più sopra il budget',h:'dal più migliorato rispetto al 2025',vet:'dal più basso (meglio)',pers:'dal più basso (meglio)'}[k];
+  const agg=D.cdc.filter(x=>AGG.includes(x)&&D.data.A[x]);
+  return `<div class="hl">CLASSIFICA PER</div><div class="mstrip">${Object.entries(MET).map(([kk2,o])=>`<button data-ck="${kk2}" class="${kk2===k?'on':''}">${o[0]}</button>`).join('')}</div>
+  <div class="seg" id="segCper"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo gen–${MESI[m-1].slice(0,3).toLowerCase()}</button></div>
+  <p class="wsub" style="margin-top:8px">${M[0]} · ${hint}</p>
+  <div class="card list">${L.map((o,i)=>`<div class="it bar" data-cdc="${esc(o.x)}"><div class="rk ${i<3?'r1':''}">${i+1}</div><div class="n"><b>${esc(nice(o.x))}</b><small>Ricavi ${keur(o.r)} · EBIT ${keur(o.e)}</small><i class="hb2 ${M[3]&&o.v<0?'neg':''}" style="width:${Math.abs(o.v)/mx*100}%"></i></div><div class="r"><b class="${(k==='bud'||k==='h')?(o.v>=0?'tp':'tn'):''}">${M[2](o.v)}</b></div></div>`).join('')}</div>
+  ${agg.length?`<div class="sec"><h3>Totali</h3></div><div class="card list">${agg.map(x=>{const e=eb('A',x),r=rv('A',x);return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="background:var(--agg-bg);color:var(--agg)">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?pctf(e/r*100):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb('B',x),0)}</div></div>`}).join('')}</div>`:''}
+  <p class="note">Tocca un sito per aprirne il P&amp;L</p>`;
 }
 
 function vProf(){
@@ -540,10 +609,13 @@ $('main').onclick=e=>{
   const g=e.target.closest('[data-go]');if(g){S.tab=g.dataset.go;render();return}
   const it=e.target.closest('[data-cdc]');if(it){S.cdc=it.dataset.cdc;S.tab='ce';render();return}
   if(e.target.closest('[data-act="cdc"]')){$('chipCdc').onclick();return}
+  if(e.target.closest('[data-act="voce"]')){sheet('Scegli la voce',D.voci.map(v=>({v:v[0],l:vlab(v[1]),s:(v[2]?'Totale · ':'')+VGRP(v[0])})),S.av,v=>{S.av=+v;render()});return}
+  const ckb=e.target.closest('[data-ck]');if(ckb){S.ck=ckb.dataset.ck;render();return}
+  const ac=e.target.closest('[data-acdc]');if(ac){S.cdc=ac.dataset.acdc;render();return}
   const mb=e.target.closest('[data-m]');if(mb){S.m=+mb.dataset.m;render();return}
   const cb=e.target.closest('[data-car]');if(cb){const car=$('car');car.scrollBy({left:+cb.dataset.car*car.clientWidth*.86,behavior:'smooth'});return}
   const sb=e.target.closest('.seg button');if(!sb)return;const id=sb.parentNode.id,v=sb.dataset.v;
-  if(id==='segPer'){S.per=v}else if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}else if(id==='segTheme'){S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}}
+  if(id==='segPer'){S.per=v}else if(id==='segAper'){S.aper=v}else if(id==='segApct'){S.apct=v==='P'}else if(id==='segCper'){S.cper=v}else if(id==='segPct'){S.cePct=v==='P'}else if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}else if(id==='segTheme'){S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}}
   render()};
 
 try{const n=String(USER.nome||'').trim().split(/\s+/)[0];$('welc').textContent=n;$('welcG').textContent=n}catch(e){}
