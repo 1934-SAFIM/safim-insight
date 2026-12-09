@@ -23,11 +23,11 @@
     const sp = $('splash'), ph = $('app');
     ph.classList.add('intro'); ph.classList.remove('reveal'); sp.classList.remove('map', 'run', 'out');
     sp.style.display = 'grid'; $('scr').setAttribute('width', '0'); void sp.offsetWidth; sp.classList.add('map');
-    let done = false, asked = false; const timers = []; const T0 = 7.6;
-    timers.push(setTimeout(() => { sp.classList.add('run'); timers.push(setTimeout(() => { try { document.getElementById('sca').beginElement() } catch (e) { $('scr').setAttribute('width', '440') } }, 350)) }, T0 * 1000));
+    let done = false, asked = false; const timers = []; const T0 = 9.2; try { window.tour && window.tour(); } catch (e) {}
+    timers.push(setTimeout(() => { sp.classList.add('run'); timers.push(setTimeout(() => { try { document.getElementById('sca').beginElement() } catch (e) { $('scr').setAttribute('width', '490') } }, 350)) }, T0 * 1000));
     const finish = () => { if (done) return; done = true; timers.forEach(clearTimeout); $('loadmsg').classList.remove('on'); sp.classList.add('out'); ph.classList.remove('intro'); ph.classList.add('reveal'); setTimeout(() => { sp.style.display = 'none' }, 560) };
     const end = () => { if (asked) return; asked = true; const t = setTimeout(() => $('loadmsg').classList.add('on'), 400); ready.then(() => { clearTimeout(t); finish() }, () => { clearTimeout(t) }) };
-    sp.onclick = end; timers.push(setTimeout(end, (T0 + 3) * 1000));
+    sp.onclick = end; timers.push(setTimeout(end, (T0 + 3.7) * 1000));
   };
 
   /* ---------- schermata di accesso / messaggi ---------- */
@@ -124,6 +124,7 @@
     } catch (e) { gate('Accesso non riuscito', 'Riprova ad accedere con il tuo account aziendale.', 'Accedi con Microsoft', login); return; }
     if (!account) { gate('Conto economico SAFIM', 'Accedi con il tuo account aziendale Microsoft per vedere i dati dei siti a te abilitati.', 'Accedi con Microsoft', login); return; }
     pca.setActiveAccount(account);
+    try { const n = String(account.name || '').trim().split(/\s+/)[0]; if (n) $('welc').textContent = 'Benvenuto, ' + n; } catch (e) {}
     const p = load();
     intro(p);
     try { const { D, USER } = await p; window.__boot(D, USER); }
