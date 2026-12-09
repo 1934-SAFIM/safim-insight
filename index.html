@@ -214,6 +214,12 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .rk{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--chip);color:var(--mute)}
 .rk.r1{background:var(--acc);color:var(--on-acc)}
 .tp{color:var(--pos)}.tn{color:var(--neg)}
+.ochips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}.ochips::-webkit-scrollbar{display:none}
+.ochip{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px 'Open Sans';cursor:pointer;white-space:nowrap}
+.ochip svg{opacity:.6}
+.ochip.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.filters{transition:max-height .25s ease,opacity .2s ease,padding .25s ease;max-height:80px;overflow:hidden}
+.phone.hidef .filters{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
 /* ASPETTO (come Impostazioni iPhone) */
 .appear{padding:16px 16px 12px}
 .ap-h{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 2px 12px}
@@ -377,6 +383,9 @@ function tour(){
 <script src="loader.js"></script>
 <script>
 window.__boot=function(D,USER){
+// chi vede solo alcuni siti: voci fino all'EBIT (gestione finanziaria e straordinaria non sono operative)
+const FULLV=USER.siti==='TUTTI';
+if(!FULLV){const k=D.voci.findIndex(v=>v[0]===60500);if(k>=0)D.voci=D.voci.slice(0,k+1)}
 const VOCI=D.voci, CODES=VOCI.map(v=>v[0]), IX=c=>CODES.indexOf(c);
 const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 const AGG=['MLI GROUP','SAFIM','TRASPORTI','MAGAZZINO','MLI'];
@@ -439,6 +448,11 @@ function lineChart(A,B,H,sel,fmtAx){
   return `<svg class="chart" style="height:220px" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">${s}</svg>`;
 }
 
+let OPT={};
+const CHEV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg>';
+// o = [chiave, etichetta, titolo, opzioni|null, valore attuale, imposta(v), acceso?]
+function ochips(list){return `<div class="segbar ochips">${list.filter(Boolean).map(o=>{OPT[o[0]]=o;return `<button class="ochip ${o[6]?'on':''}" data-opt="${o[0]}">${o[1]}${o[3]?CHEV:''}</button>`}).join('')}</div>`}
+
 function vHome(){
   const c=S.cdc,m=S.m,P=S.per||'M',last=D.last,MS=MESI.map(x=>x.slice(0,3));
   const monthly=code=>Array.from({length:12},(_,k)=>k<last?val('A',c,k+1,code):null);
@@ -449,7 +463,7 @@ function vHome(){
     return {v:budget(code).reduce((a,b)=>a+b,0),l:'vs Budget'} };
   const per=P==='M'?MESI[m-1]:P==='Y'?(m>1?'Gen–'+MS[m-1]:'Gennaio')+' 2026':'Anno 2026 · stima';
   const rv=amount(10000);
-  const K=[[10000,'Ricavi operativi'],[60099,'EBITDA'],[60500,'EBIT'],[80199,'Utile ante imposte']];
+  const K=[[10000,'Ricavi operativi'],[60099,'EBITDA'],[60500,'EBIT'],[80199,'Utile ante imposte']].filter(k=>IX(k[0])>=0);
   const spark=code=>{const A=monthly(code),B=budget(code),W=300,H=54,p=5;
     const all=[...A.filter(x=>x!==null),...B.slice(last)];const mx=Math.max(...all),mn=Math.min(...all),r=(mx-mn)||1;
     const x=i=>p+i*(W-2*p)/11,y=v=>p+(H-2*p)*(mx-v)/r;
@@ -492,14 +506,17 @@ function vHome(){
 function vCe(){
   const c=S.cdc,m=S.m,y=S.ceMode==='Y';
   const A=row('A',c,m,y),C=row(S.ceCmp,c,m,y);
-  let h=`<div class="segbar"><div class="seg" id="segMode"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo gen–${MESI[m-1].slice(0,3).toLowerCase()}</button></div>
-  <div class="seg" id="segCmp"><button data-v="B" class="${S.ceCmp==='B'?'on':''}">vs Budget</button><button data-v="H" class="${S.ceCmp==='H'?'on':''}">vs 2025</button><button data-v="XL" class="${S.ceView==='xl'?'on':''}">Vista Excel</button></div>
-  ${S.ceView!=='xl'?`<div class="seg" id="segPct"><button data-v="V" class="${!S.cePct?'on':''}">Importi k€</button><button data-v="P" class="${S.cePct?'on':''}">% sui ricavi</button></div>`:''}
-  ${S.ceView==='xl'?`<div class="seg" id="segDet"><button data-v="short" class="${S.det==='short'?'on':''}">Short · solo totali</button><button data-v="full" class="${S.det==='full'?'on':''}">Full · tutte le voci</button></div>`:''}</div>`;
+  const xl=S.ceView==='xl',ml=MESI[m-1],yl='Progressivo gen–'+ml.slice(0,3).toLowerCase();
+  let h=ochips([
+    ['per',y?yl:ml,'Periodo',[{v:'M',l:ml},{v:'Y',l:yl}],S.ceMode,v=>{S.ceMode=v}],
+    !xl&&['cmp',S.ceCmp==='B'?'vs Budget':'vs 2025','Confronta con',[{v:'B',l:'Budget 2026'},{v:'H',l:'Consuntivo 2025'}],S.ceCmp,v=>{S.ceCmp=v}],
+    !xl&&['val',S.cePct?'% ricavi':'k€','Valori',[{v:'V',l:'Importi in k€'},{v:'P',l:'% sui ricavi operativi'}],S.cePct?'P':'V',v=>{S.cePct=v==='P'}],
+    ['det',S.det==='short'?'Short':'Full','Dettaglio',[{v:'short',l:'Short · solo i totali'},{v:'full',l:'Full · tutte le voci'}],S.det,v=>{S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}],
+    ['xl','Excel',null,null,null,()=>{S.ceView=xl?'app':'xl'},xl]]);
   if(S.ceView==='xl')return h+xlTable();
   const pc=S.cePct,r0=IX(10000),pa=v=>A[r0]?v/A[r0]*100:0,pcm=v=>C[r0]?v/C[r0]*100:0,fpc=v=>v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
   h+=`<div class="card" style="padding:12px 10px"><table class="ce"><thead><tr><th>Voce</th><th>Reale</th><th>${S.ceCmp==='B'?'Budget':'2025'}</th><th>${pc?'Diff. pt':'Scost.'}</th></tr></thead><tbody>`;
-  VOCI.forEach((v,i)=>{if(!v[2]&&!A[i]&&!C[i])return;const d=A[i]-C[i];const key=v[0]===10000||v[0]===60500;
+  VOCI.forEach((v,i)=>{if(!v[2]&&!A[i]&&!C[i])return;if(S.det==='short'&&!v[2])return;const d=A[i]-C[i];const key=v[0]===10000||v[0]===60500;
     h+=`<tr class="${v[2]?'t':''} ${key?'k':''}"><td>${esc((v[1].charAt(0)+v[1].slice(1).toLowerCase()).replace(/ebitda/i,'EBITDA').replace(/\bebit\b/i,'EBIT').replace("d'esercizio","d'esercizio"))}</td>${pc?(()=>{const x1=pa(A[i]),x2=pcm(C[i]),dd=x1-x2;return `<td>${fpc(x1)}%</td><td>${fpc(x2)}%</td><td class="${dd>=0?'p':'m'}">${Math.abs(dd)>=.05?(dd>0?'+':'')+fpc(dd):'-'}</td>`})():`<td>${kk(A[i])}</td><td>${kk(C[i])}</td><td class="${d>=0?'p':'m'}">${Math.round(d/1000)?(d>0?'+':'')+kk(d):'-'}</td>`}</tr>`});
   return h+`</tbody></table><p class="note">${pc?'Percentuali sui ricavi operativi · differenza in punti percentuali':'Importi in migliaia di euro (k€)'}</p></div>`;
 }
@@ -521,13 +538,40 @@ function xlTable(){
 }
 
 function vSiti(){
-  const m=S.m;const L=D.cdc.filter(x=>D.data.A[x]);
-  return `<div class="card list">${L.map(x=>{const r=val('A',x,m,10000),e=val('A',x,m,60500),eb=val('B',x,m,60500);const agg=AGG.includes(x);
-    return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="${agg?'background:var(--agg-bg);color:var(--agg)':''}">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?fp(e/r*100).replace('+',''):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb,eb,'p')}</div></div>`}).join('')}</div><p class="note">EBIT del mese e scostamento dal budget · tocca un sito per il conto economico</p>`;
+  const m=S.m,y=S.cper==='Y',k=S.ck;
+  const L0=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]);
+  const one=L0.length<=1;
+  // valore della metrica per sito x e mese mm (cum = progressivo)
+  const eb=(sc,x,mm,cum)=>val(sc,x,mm,60500,cum),rv=(sc,x,mm,cum)=>val(sc,x,mm,10000,cum);
+  const MET={ebit:['EBIT',(x,mm,cu)=>eb('A',x,mm,cu),keur,1],marg:['Margine %',(x,mm,cu)=>{const r=rv('A',x,mm,cu);return r?eb('A',x,mm,cu)/r*100:null},pctf,1],
+    bud:['vs Budget',(x,mm,cu)=>eb('A',x,mm,cu)-eb('B',x,mm,cu),sgnk,1],h:['vs 2025',(x,mm,cu)=>eb('A',x,mm,cu)-eb('H',x,mm,cu),sgnk,1],
+    vet:['Incid. vettori',(x,mm,cu)=>{const r=val('A',x,mm,10099,cu);return r?Math.abs(val('A',x,mm,30106,cu))/r*100:null},pctf,0],
+    pers:['Incid. personale',(x,mm,cu)=>{const r=rv('A',x,mm,cu);const p=[30101,40101,40102,50101].reduce((s,cc)=>s+val('A',x,mm,cc,cu),0);return r?Math.abs(p)/r*100:null},pctf,0]};
+  const M=MET[k]||MET.ebit;
+  const hint={ebit:'dal più alto',marg:'dal più alto',bud:'dal più sopra il budget',h:'dal più migliorato rispetto al 2025',vet:'dal più basso (meglio)',pers:'dal più basso (meglio)'}[k];
+  const chips=ochips([['ck',M[0],'Classifica per',Object.entries(MET).map(([kk2,o])=>({v:kk2,l:o[0]})),k,v=>{S.ck=v}],
+    !one&&['cper',y?'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase():MESI[m-1],'Periodo',[{v:'M',l:MESI[m-1]},{v:'Y',l:'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase()}],S.cper,v=>{S.cper=v}]]);
+  const rowsHtml=(L,key)=>{const mx=Math.max(1e-9,...L.map(o=>Math.abs(o.v)));return `<div class="card list">${L.map((o,i)=>`<div class="it bar" ${key(o)}><div class="rk ${(o.pos||i+1)<=3?'r1':''}">${o.pos||i+1}</div><div class="n"><b>${esc(o.t)}</b><small>Ricavi ${keur(o.r)} · EBIT ${keur(o.e)}</small><i class="hb2 ${M[3]&&o.v<0?'neg':''}" style="width:${Math.abs(o.v)/mx*100}%"></i></div><div class="r"><b class="${(k==='bud'||k==='h')?(o.v>=0?'tp':'tn'):''}">${M[2](o.v)}</b></div></div>`).join('')}</div>`};
+  const srt=L=>L.filter(o=>o.v!=null&&(o.v||o.r)).sort((p,q)=>M[3]?q.v-p.v:p.v-q.v);
+  if(one){
+    const x=L0[0]||S.cdc;
+    const L=srt(Array.from({length:D.last},(_,i)=>({mm:i+1,t:MESI[i]+' 2026',v:M[1](x,i+1,0),e:eb('A',x,i+1,0),r:rv('A',x,i+1,0)})));
+    L.forEach((o,i)=>o.pos=i+1);L.sort((p,q)=>p.mm-q.mm);
+    return chips+`<p class="wsub">I mesi del 2026 di <b>${esc(nice(x))}</b> · ${M[0]} · il numero è la posizione in classifica, in evidenza i 3 migliori</p>`+rowsHtml(L,o=>`data-mm="${o.mm}"`)+`<p class="note">Tocca un mese per aprirne il P&amp;L</p>`;
+  }
+  const L=srt(L0.map(x=>({x,t:nice(x),v:M[1](x,m,y),e:eb('A',x,m,y),r:rv('A',x,m,y)})));
+  const agg=D.cdc.filter(x=>AGG.includes(x)&&D.data.A[x]);
+  return chips+`<p class="wsub">${M[0]} · ${hint}</p>`+rowsHtml(L,o=>`data-cdc="${esc(o.x)}"`)+
+  `${agg.length?`<div class="sec"><h3>Totali</h3></div><div class="card list">${agg.map(x=>{const e=eb('A',x,m,y),r=rv('A',x,m,y);return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="background:var(--agg-bg);color:var(--agg)">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?pctf(e/r*100):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb('B',x,m,y),0)}</div></div>`}).join('')}</div>`:''}
+  <p class="note">Tocca un sito per aprirne il P&amp;L</p>`;
 }
 
 function vTrend(){
-  const c=S.cdc,m=S.m,code=S.av,y=S.aper==='Y',pc=S.apct,base=VBASE(code),isR=String(code)[0]<'3';
+  const c=S.cdc,m=S.m,y=S.aper==='Y',pc=S.apct;
+  const tot=cd=>Math.abs(val('A',c,D.last,cd,1))+Math.abs(val('B',c,12,cd,1));
+  let code=S.av;
+  if(!S.avUser&&!tot(code)){const best=D.voci.filter(v=>!v[2]&&/^[345]/.test(String(v[0]))).map(v=>({c:v[0],t:tot(v[0])})).sort((p,q)=>q.t-p.t)[0];if(best&&best.t)code=best.c}
+  const base=VBASE(code),isR=String(code)[0]<'3',empty=!tot(code);
   const vv=D.voci.find(v=>v[0]===code)||D.voci[0];const nm=vlab(vv[1]);
   const g=(sc,x,mm,cum)=>val(sc,x,mm,code,cum),inc=(sc,x,mm,cum)=>{const b=val(sc,x,mm,base,cum);return b?Math.abs(g(sc,x,mm,cum))/Math.abs(b)*100:null};
   const a=g('A',c,m,y),b=g('B',c,m,y),h=g('H',c,m,y),ia=inc('A',c,m,y),ib=inc('B',c,m,y),ih=inc('H',c,m,y);
@@ -537,11 +581,13 @@ function vTrend(){
   const A=[],B=[],H=[];for(let k=0;k<12;k++){A.push(k<D.last?f('A',k):null);B.push(f('B',k));H.push(f('H',k))}
   const showInc=code!==base;
   let h2=`<div class="hl">VOCE</div><button class="chip hcdc" data-act="voce"><span><b>${esc(nm)}</b> <small style="color:var(--mute);font-weight:400">· ${VGRP(code)}</small></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
-  <div class="segbar"><div class="seg" id="segAper"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo</button></div>${showInc?`<div class="seg" id="segApct"><button data-v="V" class="${!pc?'on':''}">Importi</button><button data-v="P" class="${pc?'on':''}">% sui ricavi</button></div>`:''}</div>
+  ${ochips([['aper',perL,'Periodo',[{v:'M',l:MESI[m-1]},{v:'Y',l:'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase()}],S.aper,v=>{S.aper=v}],
+    showInc&&['apct',pc?'% sui ricavi':'Importi','Valori',[{v:'V',l:'Importi'},{v:'P',l:'% sui '+BASEL[base]}],pc?'P':'V',v=>{S.apct=v==='P'}]])}
   <div class="card ahero"><div class="kl">${esc(nm)} · ${perL} · ${esc(nice(c))}</div><div class="kv2">${keur(a)}</div>
   <div class="row"><span class="pill ${a-b>=0?'pos':'neg'}">${a-b>=0?'▲':'▼'} ${sgnk(a-b)} vs budget</span><span class="pill ${a-h>=0?'pos':'neg'}">${a-h>=0?'▲':'▼'} ${sgnk(a-h)} vs 2025</span></div>
   ${showInc?`<div class="incl"><b>${pctf(ia)}</b> dei ${BASEL[base]} <span>· budget ${pctf(ib)} · 2025 ${pctf(ih)}</span></div>`:''}</div>
-  <div class="card"><h2>${pc?'Incidenza sui '+BASEL[base]:'Mese per mese'+(neg?' · costo':'')}</h2>${lineChart(A,B,H,m,pc?pctf:keur)}
+  ${empty?`<div class="card"><p class="wsub" style="margin:0">Questa voce non ha importi per <b>${esc(nice(c))}</b> nel 2026: scegline un'altra dal menu Voce.</p></div>`:''}
+  <div class="card" ${empty?'style="display:none"':''}><h2>${pc?'Incidenza sui '+BASEL[base]:'Mese per mese'+(neg?' · costo':'')}</h2>${lineChart(A,B,H,m,pc?pctf:keur)}
   <div class="legend"><span><i style="background:var(--c-a)"></i>2026</span><span><i style="background:var(--c-b)"></i>Budget</span><span><i style="background:var(--c-h)"></i>2025</span></div></div>`;
   // ripartizione per sito / confronto tra siti
   const sites=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]);
@@ -558,28 +604,6 @@ function vTrend(){
   return h2;
 }
 
-// CLASSIFICA dei siti
-function vSiti(){
-  const m=S.m,y=S.cper==='Y',k=S.ck;
-  const L0=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]);
-  const eb=(sc,x)=>val(sc,x,m,60500,y),rv=(sc,x)=>val(sc,x,m,10000,y);
-  const MET={ebit:['EBIT',x=>eb('A',x),keur,1],marg:['Margine %',x=>{const r=rv('A',x);return r?eb('A',x)/r*100:null},pctf,1],
-    bud:['vs Budget',x=>eb('A',x)-eb('B',x),sgnk,1],h:['vs 2025',x=>eb('A',x)-eb('H',x),sgnk,1],
-    vet:['Incid. vettori',x=>{const r=val('A',x,m,10099,y);return r?Math.abs(val('A',x,m,30106,y))/r*100:null},pctf,0],
-    pers:['Incid. personale',x=>{const r=rv('A',x);const p=[30101,40101,40102,50101].reduce((s,cc)=>s+val('A',x,m,cc,y),0);return r?Math.abs(p)/r*100:null},pctf,0]};
-  const M=MET[k]||MET.ebit;
-  const L=L0.map(x=>({x,v:M[1](x),e:eb('A',x),r:rv('A',x)})).filter(o=>o.v!=null&&(o.v||o.r)).sort((p,q)=>M[3]?q.v-p.v:p.v-q.v);
-  const mx=Math.max(1e-9,...L.map(o=>Math.abs(o.v)));
-  const hint={ebit:'dal più alto',marg:'dal più alto',bud:'dal più sopra il budget',h:'dal più migliorato rispetto al 2025',vet:'dal più basso (meglio)',pers:'dal più basso (meglio)'}[k];
-  const agg=D.cdc.filter(x=>AGG.includes(x)&&D.data.A[x]);
-  return `<div class="hl">CLASSIFICA PER</div><div class="mstrip">${Object.entries(MET).map(([kk2,o])=>`<button data-ck="${kk2}" class="${kk2===k?'on':''}">${o[0]}</button>`).join('')}</div>
-  <div class="seg" id="segCper"><button data-v="M" class="${!y?'on':''}">${MESI[m-1]}</button><button data-v="Y" class="${y?'on':''}">Progressivo gen–${MESI[m-1].slice(0,3).toLowerCase()}</button></div>
-  <p class="wsub" style="margin-top:8px">${M[0]} · ${hint}</p>
-  <div class="card list">${L.map((o,i)=>`<div class="it bar" data-cdc="${esc(o.x)}"><div class="rk ${i<3?'r1':''}">${i+1}</div><div class="n"><b>${esc(nice(o.x))}</b><small>Ricavi ${keur(o.r)} · EBIT ${keur(o.e)}</small><i class="hb2 ${M[3]&&o.v<0?'neg':''}" style="width:${Math.abs(o.v)/mx*100}%"></i></div><div class="r"><b class="${(k==='bud'||k==='h')?(o.v>=0?'tp':'tn'):''}">${M[2](o.v)}</b></div></div>`).join('')}</div>
-  ${agg.length?`<div class="sec"><h3>Totali</h3></div><div class="card list">${agg.map(x=>{const e=eb('A',x),r=rv('A',x);return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="background:var(--agg-bg);color:var(--agg)">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?pctf(e/r*100):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb('B',x),0)}</div></div>`}).join('')}</div>`:''}
-  <p class="note">Tocca un sito per aprirne il P&amp;L</p>`;
-}
-
 function vProf(){
   return `<div class="card"><div class="prof"><div class="av">${esc(USER.iniziali)}</div><div><b style="font-size:17px">${esc(USER.nome)}</b><br><small style="color:var(--mute)">${esc(USER.email)}</small></div></div></div>
   <div class="card"><div class="kv" style="border-top:0"><span>Ruolo</span><b>${esc(USER.ruolo)}</b></div><div class="kv"><span>Siti visibili</span><b>${USER.siti==='TUTTI'?'Tutti':esc(USER.siti.map(nice).join(', '))}</b></div><div class="kv"><span>Dati aggiornati a</span><b>${MESI[D.last-1]} 2026</b></div><div class="kv"><span>Accesso</span><b>Account Microsoft aziendale</b></div></div>
@@ -590,12 +614,13 @@ function vProf(){
 
 function afterHome(){const st=document.querySelector('.mstrip');const on=st&&st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.clientWidth/2;
   const car=$('car');if(car)car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/(car.scrollWidth-car.clientWidth||1)*3);document.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true})}
-function render(){header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0;if(S.tab==='home')afterHome()}
+function render(){OPT={};header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0;if(S.tab==='home')afterHome()}
 
 function sheet(title,opts,cur,cb){$('sheetTitle').textContent=title;$('sheetOpts').innerHTML=opts.map(o=>`<div class="o ${o.v==cur?'on':''}" data-v="${esc(o.v)}"><span>${esc(o.l)}</span><small>${esc(o.s||'')}</small></div>`).join('');
   $('sheet').classList.add('open');$('sheetBg').classList.add('open');$('sheetOpts').onclick=e=>{const o=e.target.closest('.o');if(!o)return;cb(o.dataset.v);close()}}
 function close(){$('sheet').classList.remove('open');$('sheetBg').classList.remove('open')}
 $('sheetBg').onclick=close;
+{let lt=0;$('main').addEventListener('scroll',()=>{const st=$('main').scrollTop;if(st>lt+6&&st>70)$('app').classList.add('hidef');else if(st<lt-6||st<30)$('app').classList.remove('hidef');lt=st},{passive:true})}
 $('chipCdc').onclick=()=>sheet('Scegli il sito',D.cdc.filter(x=>D.data.A[x]).map(x=>({v:x,l:nice(x),s:AGG.includes(x)?'Totale':''})),S.cdc,v=>{S.cdc=v;render()});
 $('chipMese').onclick=()=>sheet('Scegli il mese',Array.from({length:D.last},(_,i)=>({v:D.last-i,l:MESI[D.last-i-1]+' 2026'})),S.m,v=>{S.m=+v;render()});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;render()};
@@ -609,8 +634,9 @@ $('main').onclick=e=>{
   const g=e.target.closest('[data-go]');if(g){S.tab=g.dataset.go;render();return}
   const it=e.target.closest('[data-cdc]');if(it){S.cdc=it.dataset.cdc;S.tab='ce';render();return}
   if(e.target.closest('[data-act="cdc"]')){$('chipCdc').onclick();return}
-  if(e.target.closest('[data-act="voce"]')){sheet('Scegli la voce',D.voci.map(v=>({v:v[0],l:vlab(v[1]),s:(v[2]?'Totale · ':'')+VGRP(v[0])})),S.av,v=>{S.av=+v;render()});return}
-  const ckb=e.target.closest('[data-ck]');if(ckb){S.ck=ckb.dataset.ck;render();return}
+  if(e.target.closest('[data-act="voce"]')){sheet('Scegli la voce',D.voci.map(v=>({v:v[0],l:vlab(v[1]),s:(v[2]?'Totale · ':'')+VGRP(v[0])})),S.av,v=>{S.av=+v;S.avUser=true;render()});return}
+  const ob=e.target.closest('[data-opt]');if(ob){const o=OPT[ob.dataset.opt];if(!o)return;if(!o[3]){o[5]();render();return}sheet(o[2],o[3],o[4],v=>{o[5](v);render()});return}
+  const mmb=e.target.closest('[data-mm]');if(mmb){S.m=+mmb.dataset.mm;S.ceMode='M';S.tab='ce';render();return}
   const ac=e.target.closest('[data-acdc]');if(ac){S.cdc=ac.dataset.acdc;render();return}
   const mb=e.target.closest('[data-m]');if(mb){S.m=+mb.dataset.m;render();return}
   const cb=e.target.closest('[data-car]');if(cb){const car=$('car');car.scrollBy({left:+cb.dataset.car*car.clientWidth*.86,behavior:'smooth'});return}
