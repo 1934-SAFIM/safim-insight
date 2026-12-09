@@ -108,13 +108,25 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .splash .wm{opacity:0}
 .splash.run .wm{animation:wm .6s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes wm{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.splash .ins{opacity:0;letter-spacing:6px}
-.splash.run .ins{animation:ins .6s 1.6s ease forwards}
-@keyframes ins{to{opacity:1;letter-spacing:12px}}
-.splash .insg{opacity:0;letter-spacing:6px}
-.splash.run .insg{animation:insg-in .6s 1.6s ease forwards,insg-pulse 2.6s 2.2s ease-in-out infinite alternate}
-@keyframes insg-in{to{opacity:.55;letter-spacing:12px}}
-@keyframes insg-pulse{from{opacity:.35;letter-spacing:12px}to{opacity:.95;letter-spacing:12px}}
+.splash .ins,.splash .insg{opacity:0;letter-spacing:4px}
+.splash.run .ins{animation:ins .9s 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ins{from{opacity:0;letter-spacing:4px}to{opacity:1;letter-spacing:13px}}
+.splash.run .insg{animation:ins-g .9s 1.5s ease forwards,insg-pulse 2.4s 2.4s ease-in-out infinite alternate}
+@keyframes ins-g{to{opacity:.6;letter-spacing:13px}}
+@keyframes insg-pulse{from{opacity:.3;letter-spacing:13px}to{opacity:.85;letter-spacing:13px}}
+.splash .insl{stroke:#83d0f5;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:.7}
+.splash.run .insl{animation:draw .8s 1.9s cubic-bezier(.3,.7,.2,1) forwards}
+.splash .wlab{opacity:0;fill:#00afec;font:700 16px 'Open Sans',system-ui,sans-serif;letter-spacing:7px}
+.splash.run .wlab{animation:wlab .7s 2.3s ease forwards}
+@keyframes wlab{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.splash .wname,.splash .wnameg{opacity:0;font:700 52px 'Open Sans',system-ui,sans-serif;letter-spacing:22px}
+.splash .wname{fill:#fff}.splash .wnameg{fill:#00afec}
+.splash.run .wname{animation:wname 1.1s 2.6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes wname{0%{opacity:0;letter-spacing:22px;transform:translateY(6px)}60%{opacity:1}100%{opacity:1;letter-spacing:1px;transform:none}}
+.splash.run .wnameg{animation:wnameg 2.2s 2.6s ease-out forwards}
+@keyframes wnameg{0%{opacity:0;letter-spacing:22px}35%{opacity:1;letter-spacing:3px}100%{opacity:.45;letter-spacing:1px}}
+.splash .wul{stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+.splash.run .wul{animation:draw .9s 2.9s cubic-bezier(.3,.7,.2,1) forwards}
 
 .splash .itp{fill:rgba(131,208,245,0);stroke:#83d0f5;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
 .splash.map .itp{animation:draw 2.2s cubic-bezier(.4,0,.2,1) forwards,fillin 1s 1.8s ease forwards}
@@ -130,9 +142,6 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .splash .tl{fill:#eaf4fb;font:600 14px 'Open Sans',system-ui,sans-serif;paint-order:stroke;stroke:rgba(10,21,48,.85);stroke-width:3px;stroke-linejoin:round}
 .splash .tl.sm{font-size:12.5px;fill:#bcd3e6}
 .splash .zoomg{transform-origin:0 0}
-.splash .welc{opacity:0;fill:#cfe0f0;font:600 18px 'Open Sans',system-ui,sans-serif}
-.splash.run .welc{animation:welc .8s 2.15s ease forwards}
-@keyframes welc{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
 @keyframes rip{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
 .splash .lab{fill:#dbeaf7;font:600 14.5px 'Open Sans',system-ui,sans-serif;opacity:0}
@@ -292,9 +301,18 @@ main,.xl-wrap{overscroll-behavior:contain}
         </g>
       </g>
       <filter id="insgl" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
-      <text class="insg" x="256" y="562" text-anchor="middle" fill="#00afec" filter="url(#insgl)" font-family="Open Sans,system-ui,sans-serif" font-size="22" font-weight="700">INSIGHT</text>
-      <text class="ins" x="256" y="562" text-anchor="middle" fill="#e6f5fd" font-family="Open Sans,system-ui,sans-serif" font-size="22" font-weight="600">INSIGHT</text>
-      <text id="welc" class="welc" x="256" y="604" text-anchor="middle">Benvenuto</text>
+      <filter id="wgl" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+      <linearGradient id="insgr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe6fa"/><stop offset=".42" stop-color="#bfe6fa"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".58" stop-color="#bfe6fa"/><stop offset="1" stop-color="#bfe6fa"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;1 0" keyTimes="0;.55;1" dur="3s" repeatCount="indefinite"/></linearGradient>
+      <linearGradient id="ulg" gradientUnits="userSpaceOnUse" x1="166" y1="0" x2="346" y2="0"><stop offset="0" stop-color="#00afec" stop-opacity="0"/><stop offset=".5" stop-color="#83d0f5"/><stop offset="1" stop-color="#00afec" stop-opacity="0"/></linearGradient>
+      <g class="insb">
+        <line class="insl" x1="150" y1="485" x2="70" y2="485" pathLength="1"/><line class="insl" x1="362" y1="485" x2="442" y2="485" pathLength="1"/>
+        <text class="insg" x="256" y="494" text-anchor="middle" fill="#00afec" filter="url(#insgl)" font-family="Open Sans,system-ui,sans-serif" font-size="25" font-weight="700">INSIGHT</text>
+        <text class="ins" x="256" y="494" text-anchor="middle" fill="url(#insgr)" font-family="Open Sans,system-ui,sans-serif" font-size="25" font-weight="700">INSIGHT</text>
+      </g>
+      <text class="wlab" x="256" y="552" text-anchor="middle">BENVENUTO</text>
+      <text id="welcG" class="wnameg" x="256" y="612" text-anchor="middle" filter="url(#wgl)">&#160;</text>
+      <text id="welc" class="wname" x="256" y="612" text-anchor="middle">&#160;</text>
+      <line class="wul" x1="166" y1="632" x2="346" y2="632" pathLength="1" stroke="url(#ulg)"/>
     </svg>
     <div class="loadmsg" id="loadmsg">Caricamento dati…</div>
   </div>
@@ -509,7 +527,7 @@ $('main').onclick=e=>{
   if(id==='segPer'){S.per=v}else if(id==='segMode'){S.ceMode=v}else if(id==='segCmp'){if(v==='XL')S.ceView=S.ceView==='xl'?'app':'xl';else{S.ceCmp=v;S.ceView='app'}}else if(id==='segTrend'){S.trendV=+v}else if(id==='segDet'){S.det=v;try{localStorage.setItem('si_det',v)}catch(e){}}else if(id==='segTheme'){S.theme=v;try{localStorage.setItem('si_theme',v)}catch(e){}}
   render()};
 
-try{$('welc').textContent='Benvenuto, '+String(USER.nome||'').trim().split(/\s+/)[0]}catch(e){}
+try{const n=String(USER.nome||'').trim().split(/\s+/)[0];$('welc').textContent=n;$('welcG').textContent=n}catch(e){}
 render();
 };
 </script>
