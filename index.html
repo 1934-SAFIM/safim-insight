@@ -200,6 +200,10 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .cara.l{left:6px}.cara.r{right:6px}
 @media (hover:none){.cara{display:none}}
 .cdots{display:flex;justify-content:center;gap:6px;margin:4px 0 14px}.cdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.cdots i.on{background:var(--acc);width:16px;border-radius:3px}
+.wsub{font-size:12px;color:var(--mute);margin:-6px 2px 8px}
+.wgrp{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:10px 14px 2px;color:var(--mute)}
+.wgrp.up{color:var(--pos)}.wgrp.dn{color:var(--neg)}
+.av.gp{background:rgba(61,220,151,.14);color:var(--pos)}.av.gn{background:rgba(255,107,122,.14);color:var(--neg)}
 /* ASPETTO (come Impostazioni iPhone) */
 .appear{padding:16px 16px 12px}
 .ap-h{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 2px 12px}
@@ -430,8 +434,23 @@ function vHome(){
     return `<div class="kc"><div class="kl">${l}</div><div class="kv2">${keur(a)}</div><div class="ks">${sub}</div>
     <div class="row"><span class="pill ${cls}">${d>=0?'▲':'▼'} ${d>=0?'+':''}${keur(d)} ${cp.l}</span><span class="pill ${cls}">${fp(pc)}</span></div>
     <div class="sp">${spark(code)}</div></div>`};
-  const sites=D.cdc.filter(x=>!AGG.includes(x)&&D.data.A[x]).map(x=>({c:x,d:val('A',x,m,60500)-val('B',x,m,60500),e:val('A',x,m,60500)})).sort((a,b)=>b.d-a.d);
-  const best=sites.slice(0,2),worst=sites.slice(-2).reverse(),show=sites.length>4?[...best,...worst]:sites;
+  // DA TENERE D'OCCHIO: scostamenti dal budget secondo il periodo scelto
+  const aA=(x,code)=>P==='M'?val('A',x,m,code):P==='Y'?val('A',x,m,code,1):val('A',x,last,code,1)+Array.from({length:12-last},(_,k)=>val('B',x,last+k+1,code)).reduce((a,b)=>a+b,0);
+  const aB=(x,code)=>P==='M'?val('B',x,m,code):P==='Y'?val('B',x,m,code,1):val('B',x,12,code,1);
+  const isAgg=AGG.includes(c);
+  const inAgg=x=>c==='MLI'?/^10\d\d /.test(x):c==='SAFIM'?!/^10\d\d /.test(x):true;
+  let watch='';
+  if(isAgg){
+    const ss=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]&&inAgg(x)).map(x=>({c:x,a:aA(x,60500),b:aB(x,60500)})).map(o=>({...o,d:o.a-o.b}));
+    const up=ss.filter(o=>o.d>0).sort((a,b)=>b.d-a.d).slice(0,3),dn=ss.filter(o=>o.d<0).sort((a,b)=>a.d-b.d).slice(0,3);
+    const row=o=>`<div class="it" data-cdc="${esc(o.c)}"><div class="av">${esc(initials(o.c))}</div><div class="n"><b>${esc(nice(o.c))}</b><small>EBIT ${keur(o.a)} · budget ${keur(o.b)}</small></div><div class="r">${pill(o.d,0)}</div></div>`;
+    if(up.length||dn.length) watch=`<div class="sec"><h3>Da tenere d'occhio</h3><a data-go="siti">Tutti i siti</a></div><p class="wsub">EBIT rispetto al budget · ${per}</p>
+    <div class="card list">${up.length?`<div class="wgrp up">Sopra il budget</div>${up.map(row).join('')}`:''}${dn.length?`<div class="wgrp dn">Sotto il budget</div>${dn.map(row).join('')}`:''}</div>`;
+  }else{
+    const vv=D.voci.map((v,k)=>({v,k})).filter(o=>!o.v[2]).map(o=>({code:o.v[0],name:o.v[1],a:aA(c,o.v[0]),b:aB(c,o.v[0])})).filter(o=>o.a||o.b).map(o=>({...o,d:o.a-o.b})).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,5);
+    if(vv.length) watch=`<div class="sec"><h3>Da tenere d'occhio</h3><a data-go="ce">Conto ec.</a></div><p class="wsub">Voci con lo scostamento maggiore dal budget · ${per}</p>
+    <div class="card list">${vv.map(o=>`<div class="it" data-go="ce"><div class="av ${o.d>=0?'gp':'gn'}">${o.d>=0?'▲':'▼'}</div><div class="n"><b>${esc(o.name)}</b><small>Reale ${keur(o.a)} · budget ${keur(o.b)}</small></div><div class="r">${pill(o.d,0)}</div></div>`).join('')}</div>`;
+  }
   return `<div class="hb"><span class="badge">DATI AGGIORNATI</span><span>a ${MESI[last-1].toLowerCase()} 2026</span></div>
   <div class="hl">CENTRO</div><button class="chip hcdc" data-act="cdc"><span><b>${esc(nice(c))}</b></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="hl">MESE</div><div class="mstrip">${MS.map((n,k)=>k<last?`<button data-m="${k+1}" class="${k+1===m?'on':''}">${n}</button>`:`<button class="fut" disabled>${n}*</button>`).join('')}</div>
@@ -439,8 +458,7 @@ function vHome(){
   <div class="carw"><button class="cara l" data-car="-1" aria-label="Precedente">‹</button><div class="car" id="car">${K.map(card).join('')}</div><button class="cara r" data-car="1" aria-label="Successivo">›</button></div>
   <div class="cdots">${K.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
   ${P==='A'?`<p class="note" style="margin:-4px 0 10px">Stima anno = consuntivo gen–${MS[last-1].toLowerCase()} + budget ${MS[last]?MS[last].toLowerCase()+'–dic':''} (*)</p>`:''}
-  ${show.length?`<div class="sec"><h3>Siti rispetto al budget · ${MESI[m-1]}</h3><a data-go="siti">Tutti</a></div>
-  <div class="card list">${show.map(s=>`<div class="it" data-cdc="${esc(s.c)}"><div class="av">${esc(initials(s.c))}</div><div class="n"><b>${esc(nice(s.c))}</b><small>EBIT ${keur(s.e)}</small></div><div class="r">${pill(s.d,0)}</div></div>`).join('')}</div>`:''}`;
+  ${watch}`;
 }
 
 function vCe(){
