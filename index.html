@@ -220,6 +220,40 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .ochip.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .filters{transition:max-height .25s ease,opacity .2s ease,padding .25s ease;max-height:80px;overflow:hidden}
 .phone.hidef .filters{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.brief{position:relative;margin:0 0 14px;padding:14px 16px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(0,175,236,.16),rgba(131,208,245,.05));border:1px solid rgba(0,175,236,.35);overflow:hidden}
+.brief::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 45%,rgba(255,255,255,.10) 50%,transparent 55%);animation:bshine 5s 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes bshine{0%{transform:translateX(-35%)}35%,100%{transform:translateX(35%)}}
+.brief .bh{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);margin-bottom:6px}
+.brief .bh svg{color:var(--acc)}
+.brief p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.phone.th-xl .brief{background:linear-gradient(135deg,#FFFFE1,#fffdf2);border-color:#DCBD7E}
+.mapc{padding:12px 12px 12px}
+.mtot{display:flex;gap:8px;padding:12px 14px;margin-bottom:12px}.mtot>div{flex:1;min-width:0}.mtot small{display:block;color:var(--mute);font-size:11.5px;margin-bottom:2px}.mtot b{font-size:16px}
+.mrow{position:relative}
+.hmap{display:block}
+.mrow>.hmap{width:100%;height:auto;aspect-ratio:396/376}
+.hmap .lit,.hmap .lto{transition:opacity .35s}
+.hmap .lto{opacity:0;pointer-events:none}
+.hmap.zt .lto{opacity:1;pointer-events:auto}
+.hmap.zt .lit{opacity:0;pointer-events:none}
+.mzb{position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px 'Open Sans',system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+.mzt{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.hinl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:6px 8px 0}
+.hmap .itp{fill:rgba(131,208,245,.10);stroke:rgba(131,208,245,.55);stroke-width:.35px;vector-effect:non-scaling-stroke}
+.phone.th-xl .hmap .itp{fill:rgba(170,154,114,.16);stroke:rgba(110,100,80,.55)}
+.mlab{fill:var(--ink);font-family:'Open Sans',system-ui,sans-serif;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.lto .mlab{stroke-width:.22px}
+.hmap.zt .itp{stroke-width:1px}
+.mtor{cursor:pointer}.mtor .mtring{animation:mtp 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mtp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.mdot{cursor:pointer}.mdot .mcore{stroke:rgba(255,255,255,.85);stroke-width:1px;vector-effect:non-scaling-stroke}
+.mdot.sel .mcore{stroke:#fff;stroke-width:3px}
+.mrip{transform-box:fill-box;transform-origin:center;animation:mrip 2.6s ease-out infinite;opacity:0}
+@keyframes mrip{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mute);margin:10px 2px 0}.mleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.minfo{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--chip)}
+.minfo>div{flex:1;min-width:0}.minfo b{display:block;font-size:14.5px}.minfo small{color:var(--mute);font-size:12px}
+.minfo .ochip{height:30px}
 /* ASPETTO (come Impostazioni iPhone) */
 .appear{padding:16px 16px 12px}
 .ap-h{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 2px 12px}
@@ -291,8 +325,8 @@ main,.xl-wrap{overscroll-behavior:contain}
   <main id="main"></main>
   <nav id="nav">
     <button data-t="home" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11h2.8v9h5.2v-5.5h3V20h5.2v-9h2.8z"/></svg>Home</button>
+    <button data-t="mappa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>Mappa</button>
     <button data-t="ce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M3.5 14h17M10 9v11"/></svg>P&amp;L</button>
-    <button data-t="siti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 20.5h18M4.5 20.5v-6h4.5v6M9.75 20.5V8.5h4.5v12M15 20.5v-9h4.5v9"/></svg>Classifica</button>
     <button data-t="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m4 15 5-5 4 3 7-7"/><path d="M15 6h5v5"/></svg>Analisi</button>
     <button data-t="prof"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7 8.5-7s7.7 2.4 8.5 7z"/></svg>Profilo</button>
   </nav>
@@ -412,8 +446,8 @@ const nice=c=>{const m=c.match(/^(\d+)\s*-\s*(.+)$/);return m?m[2].replace(/\w\S
 
 function header(){
   $('lblCdc').textContent=nice(S.cdc);$('lblMese').textContent=MESI[S.m-1];
-  $('title').textContent={home:'Home',ce:'P&L',siti:'Classifica',trend:'Analisi',prof:'Profilo'}[S.tab];
-  $('filters').style.display=(S.tab==='prof'||S.tab==='home')?'none':'flex';
+  $('title').textContent={home:'Home',mappa:'Mappa',ce:'P&L',trend:'Analisi',prof:'Profilo'}[S.tab];
+  $('filters').style.display=(S.tab==='prof'||S.tab==='home'||S.tab==='mappa')?'none':'flex';
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
 }
 
@@ -449,6 +483,11 @@ function lineChart(A,B,H,sel,fmtAx){
 }
 
 let OPT={};
+const GEO={'02 - SETTIMO TORINESE':[115.4,167.1,'Settimo T.se'],'03 - MONCALIERI':[112.8,172.0,'Moncalieri'],'04 - VOLPIANO':[115.6,164.8,'Volpiano'],
+ '07 - TREZZANO':[153.4,156.9,'Trezzano'],'08 - GAGLIANICO':[124.4,152.9,'Gaglianico'],'09 - NICHELINO SECCO':[111.4,172.6,'Nichelino S.'],
+ '14 - NICHELINO FRESCO':[112.0,173.6,'Nichelino F.'],'10 - RIVALTA TORINESE':[108.2,170.8,'Rivalta T.se'],
+ '13 - MODUGNO':[371.5,320.5,'Modugno'],'1001 - BARI':[382.3,309.9,'Bari'],'1002 - SCALEA':[349.8,357.4,'Scalea']};
+const TO=['02 - SETTIMO TORINESE','03 - MONCALIERI','04 - VOLPIANO','09 - NICHELINO SECCO','14 - NICHELINO FRESCO','10 - RIVALTA TORINESE'];
 const CHEV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg>';
 // o = [chiave, etichetta, titolo, opzioni|null, valore attuale, imposta(v), acceso?]
 function ochips(list){return `<div class="segbar ochips">${list.filter(Boolean).map(o=>{OPT[o[0]]=o;return `<button class="ochip ${o[6]?'on':''}" data-opt="${o[0]}">${o[1]}${o[3]?CHEV:''}</button>`}).join('')}</div>`}
@@ -486,7 +525,7 @@ function vHome(){
     const ss=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]&&inAgg(x)).map(x=>({c:x,a:aA(x,60500),b:aB(x,60500)})).map(o=>({...o,d:o.a-o.b}));
     const up=ss.filter(o=>o.d>0).sort((a,b)=>b.d-a.d).slice(0,3),dn=ss.filter(o=>o.d<0).sort((a,b)=>a.d-b.d).slice(0,3);
     const row=o=>`<div class="it" data-cdc="${esc(o.c)}"><div class="av">${esc(initials(o.c))}</div><div class="n"><b>${esc(nice(o.c))}</b><small>EBIT ${keur(o.a)} · budget ${keur(o.b)}</small></div><div class="r">${pill(o.d,0)}</div></div>`;
-    if(up.length||dn.length) watch=`<div class="sec"><h3>Da tenere d'occhio</h3><a data-go="siti">Tutti i siti</a></div><p class="wsub">EBIT rispetto al budget · ${per}</p>
+    if(up.length||dn.length) watch=`<div class="sec"><h3>Da tenere d'occhio</h3><a data-go="mappa">Mappa</a></div><p class="wsub">EBIT rispetto al budget · ${per}</p>
     <div class="card list">${up.length?`<div class="wgrp up">Sopra il budget</div>${up.map(row).join('')}`:''}${dn.length?`<div class="wgrp dn">Sotto il budget</div>${dn.map(row).join('')}`:''}</div>`;
   }else{
     const vv=D.voci.map((v,k)=>({v,k})).filter(o=>!o.v[2]).map(o=>({code:o.v[0],name:o.v[1],a:aA(c,o.v[0]),b:aB(c,o.v[0])})).filter(o=>o.a||o.b).map(o=>({...o,d:o.a-o.b})).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,5);
@@ -537,33 +576,51 @@ function xlTable(){
   return h+`</tbody></table></div><p class="note">${all?(y?'Progressivo gennaio–'+MESI[m-1].toLowerCase()+' e, a seguire, il mese':'Mese di '+MESI[m-1].toLowerCase()+' e, a seguire, il progressivo'):(y?'Progressivo gennaio–'+MESI[m-1].toLowerCase():'Mese di '+MESI[m-1].toLowerCase())+' · ruota il telefono per tutte le colonne'}</p>`;
 }
 
-function vSiti(){
-  const m=S.m,y=S.cper==='Y',k=S.ck;
-  const L0=D.cdc.filter(x=>!AGG.includes(x)&&x!=='01 - NONE'&&D.data.A[x]);
-  const one=L0.length<=1;
-  // valore della metrica per sito x e mese mm (cum = progressivo)
-  const eb=(sc,x,mm,cum)=>val(sc,x,mm,60500,cum),rv=(sc,x,mm,cum)=>val(sc,x,mm,10000,cum);
-  const MET={ebit:['EBIT',(x,mm,cu)=>eb('A',x,mm,cu),keur,1],marg:['Margine %',(x,mm,cu)=>{const r=rv('A',x,mm,cu);return r?eb('A',x,mm,cu)/r*100:null},pctf,1],
-    bud:['vs Budget',(x,mm,cu)=>eb('A',x,mm,cu)-eb('B',x,mm,cu),sgnk,1],h:['vs 2025',(x,mm,cu)=>eb('A',x,mm,cu)-eb('H',x,mm,cu),sgnk,1],
-    vet:['Incid. vettori',(x,mm,cu)=>{const r=val('A',x,mm,10099,cu);return r?Math.abs(val('A',x,mm,30106,cu))/r*100:null},pctf,0],
-    pers:['Incid. personale',(x,mm,cu)=>{const r=rv('A',x,mm,cu);const p=[30101,40101,40102,50101].reduce((s,cc)=>s+val('A',x,mm,cc,cu),0);return r?Math.abs(p)/r*100:null},pctf,0]};
-  const M=MET[k]||MET.ebit;
-  const hint={ebit:'dal più alto',marg:'dal più alto',bud:'dal più sopra il budget',h:'dal più migliorato rispetto al 2025',vet:'dal più basso (meglio)',pers:'dal più basso (meglio)'}[k];
-  const chips=ochips([['ck',M[0],'Classifica per',Object.entries(MET).map(([kk2,o])=>({v:kk2,l:o[0]})),k,v=>{S.ck=v}],
-    !one&&['cper',y?'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase():MESI[m-1],'Periodo',[{v:'M',l:MESI[m-1]},{v:'Y',l:'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase()}],S.cper,v=>{S.cper=v}]]);
-  const rowsHtml=(L,key)=>{const mx=Math.max(1e-9,...L.map(o=>Math.abs(o.v)));return `<div class="card list">${L.map((o,i)=>`<div class="it bar" ${key(o)}><div class="rk ${(o.pos||i+1)<=3?'r1':''}">${o.pos||i+1}</div><div class="n"><b>${esc(o.t)}</b><small>Ricavi ${keur(o.r)} · EBIT ${keur(o.e)}</small><i class="hb2 ${M[3]&&o.v<0?'neg':''}" style="width:${Math.abs(o.v)/mx*100}%"></i></div><div class="r"><b class="${(k==='bud'||k==='h')?(o.v>=0?'tp':'tn'):''}">${M[2](o.v)}</b></div></div>`).join('')}</div>`};
-  const srt=L=>L.filter(o=>o.v!=null&&(o.v||o.r)).sort((p,q)=>M[3]?q.v-p.v:p.v-q.v);
-  if(one){
-    const x=L0[0]||S.cdc;
-    const L=srt(Array.from({length:D.last},(_,i)=>({mm:i+1,t:MESI[i]+' 2026',v:M[1](x,i+1,0),e:eb('A',x,i+1,0),r:rv('A',x,i+1,0)})));
-    L.forEach((o,i)=>o.pos=i+1);L.sort((p,q)=>p.mm-q.mm);
-    return chips+`<p class="wsub">I mesi del 2026 di <b>${esc(nice(x))}</b> · ${M[0]} · il numero è la posizione in classifica, in evidenza i 3 migliori</p>`+rowsHtml(L,o=>`data-mm="${o.mm}"`)+`<p class="note">Tocca un mese per aprirne il P&amp;L</p>`;
-  }
-  const L=srt(L0.map(x=>({x,t:nice(x),v:M[1](x,m,y),e:eb('A',x,m,y),r:rv('A',x,m,y)})));
-  const agg=D.cdc.filter(x=>AGG.includes(x)&&D.data.A[x]);
-  return chips+`<p class="wsub">${M[0]} · ${hint}</p>`+rowsHtml(L,o=>`data-cdc="${esc(o.x)}"`)+
-  `${agg.length?`<div class="sec"><h3>Totali</h3></div><div class="card list">${agg.map(x=>{const e=eb('A',x,m,y),r=rv('A',x,m,y);return `<div class="it" data-cdc="${esc(x)}"><div class="av" style="background:var(--agg-bg);color:var(--agg)">${esc(initials(x))}</div><div class="n"><b>${esc(nice(x))}</b><small>Ricavi ${keur(r)} · margine ${r?pctf(e/r*100):'-'}</small></div><div class="r"><b>${keur(e)}</b>${pill(e-eb('B',x,m,y),0)}</div></div>`}).join('')}</div>`:''}
-  <p class="note">Tocca un sito per aprirne il P&amp;L</p>`;
+function vMappa(){
+  const m=S.m,P=S.mper||'M',last=D.last,MS=MESI.map(x=>x.slice(0,3)),SC=S.mcmp||'B',CL=SC==='B'?'il budget':'il 2025';
+  const AREE=['MLI GROUP','SAFIM','MLI'].filter(x=>D.cdc.includes(x)&&D.data.A[x]);
+  if(S.magg===undefined||(S.magg&&!AREE.includes(S.magg)))S.magg=AREE[0]||null;
+  const c=S.magg,isAgg=!!c;
+  const per=P==='M'?MESI[m-1]:P==='Y'?(m>1?'Gen–'+MS[m-1]:'Gennaio'):'Anno 2026 · stima';
+  const aA=(x,code)=>P==='M'?val('A',x,m,code):P==='Y'?val('A',x,m,code,1):val('A',x,last,code,1)+Array.from({length:12-last},(_,k)=>val('B',x,last+k+1,code)).reduce((a,b)=>a+b,0);
+  const aB=(x,code)=>P==='M'?val(SC,x,m,code):P==='Y'?val(SC,x,m,code,1):val(SC,x,12,code,1);
+  const chips=ochips([
+    AREE.length>1&&['marea',nice(c),'Area',AREE.map(x=>({v:x,l:nice(x)})),c,v=>{S.magg=v;S.msel=null;S.mzoom=null}],
+    P!=='A'&&['mmese',MESI[m-1],'Mese',Array.from({length:last},(_,k)=>({v:k+1,l:MESI[k]})),m,v=>{S.m=+v}],
+    ['mper',{M:'Mese',Y:'Progressivo',A:'Anno (stima)'}[P],'Periodo',[{v:'M',l:'Mese'},{v:'Y',l:'Progressivo da gennaio'},{v:'A',l:'Anno 2026 · stima'}],P,v=>{S.mper=v}],
+    ['mcmp',SC==='B'?'vs Budget':'vs 2025','Colora rispetto a',[{v:'B',l:'Budget 2026'},{v:'H',l:'Consuntivo 2025'}],SC,v=>{S.mcmp=v}]]);
+  const map=(()=>{
+    const pool=D.cdc.filter(x=>GEO[x]&&D.data.A[x]&&(isAgg?inAggG(c,x):true));
+    if(!pool.length)return '<p class="wsub">Nessun sito da mostrare sulla mappa.</p>';
+    const S2=pool.map(x=>({x,r:Math.abs(aA(x,10000)),e:aA(x,60500),d:aA(x,60500)-aB(x,60500)}));
+    const rmax=Math.max(1,...S2.map(o=>o.r));
+    const col=o=>o.d>=0?'var(--pos)':'var(--neg)';
+    const dot=(o,k,base,span)=>{const g=GEO[o.x],rr=base+span*Math.sqrt(o.r/rmax),sel=S.msel===o.x;
+      return `<g class="mdot ${sel?'sel':''}" data-msel="${esc(o.x)}"><circle class="mrip" cx="${g[0]}" cy="${g[1]}" r="${rr}" style="fill:${col(o)};animation-delay:${k*0.25}s"/><circle cx="${g[0]}" cy="${g[1]}" r="${rr}" style="fill:${col(o)}" class="mcore"/></g>`};
+    const main=S2.filter(o=>!TO.includes(o.x)),tor=S2.filter(o=>TO.includes(o.x));
+    const lab=(o,dx,dy,anc,fs)=>{const g=GEO[o.x];return `<text x="${g[0]+dx}" y="${g[1]+dy}" text-anchor="${anc}" class="mlab" style="font-size:${fs}px">${esc(g[2])}</text>`};
+    const LBL={'08 - GAGLIANICO':[0,-14,'middle'],'07 - TREZZANO':[12,4,'start'],'1001 - BARI':[12,-2,'start'],'13 - MODUGNO':[-10,12,'end'],'1002 - SCALEA':[-12,4,'end']};
+    const torAgg=tor.length?(()=>{const r=tor.reduce((s,o)=>s+o.r,0),d=tor.reduce((s,o)=>s+o.d,0);return `<g class="mdot mtor" data-mzoom="1"><circle class="mtring" cx="113" cy="169" r="${7+10*Math.sqrt(Math.min(1,r/rmax))}" style="fill:${d>=0?'var(--pos)':'var(--neg)'};opacity:.25"/><circle cx="113" cy="169" r="${7+10*Math.sqrt(Math.min(1,r/rmax))}" fill="none" style="stroke:${d>=0?'var(--pos)':'var(--neg)'}" stroke-width="1.5" stroke-dasharray="3 2"/></g><text x="${113-14}" y="${169+22}" text-anchor="end" class="mlab" style="font-size:13px">Torino ›</text>`})():'';
+    const VB_IT=[52,112,396,376],VB_TO=[102.2,159.7,20,19];
+    const zoom=tor.length>0&&(S.mzoom!=null?S.mzoom:pool.every(x=>TO.includes(x)));
+    const vb0=S.mzAnim?(zoom?VB_IT:VB_TO):(zoom?VB_TO:VB_IT);
+    const TLB={'04 - VOLPIANO':[0.7,-0.5,'start'],'02 - SETTIMO TORINESE':[0.7,0.6,'start'],'10 - RIVALTA TORINESE':[-0.7,0.3,'end'],'03 - MONCALIERI':[0.7,0.4,'start'],'09 - NICHELINO SECCO':[-0.7,0.1,'end'],'14 - NICHELINO FRESCO':[-0.7,0.9,'end']};
+    const big=`<svg class="hmap ${zoom&&!S.mzAnim?'zt':''}" id="hmapsvg" data-zoom="${zoom?1:0}" viewBox="${vb0.join(' ')}"><g class="mapbase"></g>
+      <g class="lit">${torAgg}${main.map((o,k)=>dot(o,k,5,9)).join('')}${main.map(o=>{const l=LBL[o.x]||[10,4,'start'];return lab(o,l[0],l[1],l[2],13)}).join('')}</g>
+      <g class="lto">${tor.map((o,k)=>dot(o,k,0.3,0.5)).join('')}${tor.map(o=>{const l=TLB[o.x]||[0.7,0.3,'start'];return lab(o,l[0],l[1],l[2],0.74)}).join('')}</g></svg>`;
+    const zb=tor.length?(zoom?`<button class="mzb" data-mzoom="0">${CHEV.replace('<svg','<svg style="transform:rotate(90deg)"')} Italia</button><span class="mzt">Area di Torino</span>`:''):'';
+    const ins=zb;
+    const so=S2.find(o=>o.x===S.msel);
+    const info=so?`<div class="minfo"><div><b>${esc(nice(so.x))}</b><small>Ricavi ${keur(so.r)} · EBIT ${keur(so.e)}</small></div>${pill(so.d,0)}<button class="ochip on" data-cdc="${esc(so.x)}">P&amp;L</button></div>`:`<p class="wsub" style="margin:6px 2px 0">${tor.length&&!zoom?'Tocca un sito per i numeri · tocca Torino per ingrandire':'Tocca un sito per vederne i numeri'}</p>`;
+    return `<div class="card mapc"><div class="mrow">${big}${ins}</div>
+      <div class="mleg"><span><i style="background:var(--pos)"></i>sopra ${CL}</span><span><i style="background:var(--neg)"></i>sotto ${CL}</span><span>grandezza = ricavi</span></div>${info}</div>`;
+  })();
+  const pool=D.cdc.filter(x=>GEO[x]&&D.data.A[x]&&(isAgg?inAggG(c,x):true));
+  const tot=(code,f)=>isAgg?f(c,code):pool.reduce((s,x)=>s+f(x,code),0);
+  const tr=tot(10000,aA),te=tot(60500,aA),td=te-tot(60500,aB);
+  const sum=`<div class="card mtot"><div><small>Ricavi</small><b>${keur(tr)}</b></div><div><small>EBIT</small><b>${keur(te)}</b></div><div><small>vs ${SC==='B'?'budget':'2025'}</small>${pill(td,0)}</div></div>`;
+  return chips+`<p class="wsub">${isAgg?esc(nice(c))+' · ':''}EBIT rispetto ${SC==='B'?'al budget':'al 2025'} · ${per}</p>${sum}${map}
+  ${P==='A'?`<p class="note">Stima anno = consuntivo gen–${MS[last-1].toLowerCase()} + budget ${MS[last]?MS[last].toLowerCase()+'–dic':''}</p>`:''}`;
 }
 
 function vTrend(){
@@ -612,16 +669,21 @@ function vProf(){
   <button class="btn" id="btnIntro" style="margin-bottom:10px">Rivedi l'animazione di apertura</button><button class="btn" id="btnEsci">Esci</button><p class="note">SAFIM Insight · uso interno riservato</p>`;
 }
 
-function afterHome(){const st=document.querySelector('.mstrip');const on=st&&st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.clientWidth/2;
+function mapAnim(){const s=$('hmapsvg');if(!s||!S.mzAnim)return;S.mzAnim=false;const z=s.dataset.zoom==='1',A=[52,112,396,376],B=[102.2,159.7,20,19],f=z?A:B,to=z?B:A,t0=performance.now(),T=650;
+  if(z)s.classList.add('zt');else s.classList.remove('zt');
+  const st=n=>{const k=Math.min(1,(n-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;const L=i=>i>1?Math.exp(Math.log(f[i])+(Math.log(to[i])-Math.log(f[i]))*e):0;
+    const w=L(2),h=L(3),P=[113,169.2],fx=a=>(P[0]-a[0])/a[2],fy=a=>(P[1]-a[1])/a[3],x0=P[0]-(fx(f)+(fx(to)-fx(f))*e)*w,y0=P[1]-(fy(f)+(fy(to)-fy(f))*e)*h;
+    s.setAttribute('viewBox',[x0,y0,w,h].join(' '));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function afterHome(){mapAnim();document.querySelectorAll('.mapbase,.inbase').forEach(g=>{if(g.childNodes.length)return;const src=document.querySelector('#splash .zoomg > g');if(src)g.appendChild(src.cloneNode(true))});const st=document.querySelector('.mstrip');const on=st&&st.querySelector('.on');if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+on.clientWidth/2;
   const car=$('car');if(car)car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/(car.scrollWidth-car.clientWidth||1)*3);document.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true})}
-function render(){OPT={};header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,ce:vCe,siti:vSiti,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0;if(S.tab==='home')afterHome()}
+function render(){OPT={};header();$('app').classList.toggle('xlmode',S.tab==='ce'&&S.ceView==='xl');$('app').classList.toggle('th-xl',themeEff()==='xl');$('main').innerHTML={home:vHome,mappa:vMappa,ce:vCe,trend:vTrend,prof:vProf}[S.tab]();$('main').scrollTop=0;if(S.tab==='home'||S.tab==='mappa')afterHome()}
 
 function sheet(title,opts,cur,cb){$('sheetTitle').textContent=title;$('sheetOpts').innerHTML=opts.map(o=>`<div class="o ${o.v==cur?'on':''}" data-v="${esc(o.v)}"><span>${esc(o.l)}</span><small>${esc(o.s||'')}</small></div>`).join('');
   $('sheet').classList.add('open');$('sheetBg').classList.add('open');$('sheetOpts').onclick=e=>{const o=e.target.closest('.o');if(!o)return;cb(o.dataset.v);close()}}
 function close(){$('sheet').classList.remove('open');$('sheetBg').classList.remove('open')}
 $('sheetBg').onclick=close;
 {let lt=0;$('main').addEventListener('scroll',()=>{const st=$('main').scrollTop;if(st>lt+6&&st>70)$('app').classList.add('hidef');else if(st<lt-6||st<30)$('app').classList.remove('hidef');lt=st},{passive:true})}
-$('chipCdc').onclick=()=>sheet('Scegli il sito',D.cdc.filter(x=>D.data.A[x]).map(x=>({v:x,l:nice(x),s:AGG.includes(x)?'Totale':''})),S.cdc,v=>{S.cdc=v;render()});
+$('chipCdc').onclick=()=>sheet('Scegli il sito',D.cdc.filter(x=>D.data.A[x]).map(x=>({v:x,l:nice(x),s:AGG.includes(x)?'Totale':''})),S.cdc,v=>{S.cdc=v;S.mzoom=null;S.msel=null;render()});
 $('chipMese').onclick=()=>sheet('Scegli il mese',Array.from({length:D.last},(_,i)=>({v:D.last-i,l:MESI[D.last-i-1]+' 2026'})),S.m,v=>{S.m=+v;render()});
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;render()};
 $('btnRefresh').onclick=async()=>{const b=$('btnRefresh');b.style.opacity=.4;try{const n=await window.__reload();Object.assign(D,n.D);if(!D.cdc.includes(S.cdc))S.cdc=D.cdc[0];if(S.m>D.last)S.m=D.last}catch(e){}b.style.opacity=1;render()};
@@ -636,6 +698,8 @@ $('main').onclick=e=>{
   if(e.target.closest('[data-act="cdc"]')){$('chipCdc').onclick();return}
   if(e.target.closest('[data-act="voce"]')){sheet('Scegli la voce',D.voci.map(v=>({v:v[0],l:vlab(v[1]),s:(v[2]?'Totale · ':'')+VGRP(v[0])})),S.av,v=>{S.av=+v;S.avUser=true;render()});return}
   const ob=e.target.closest('[data-opt]');if(ob){const o=OPT[ob.dataset.opt];if(!o)return;if(!o[3]){o[5]();render();return}sheet(o[2],o[3],o[4],v=>{o[5](v);render()});return}
+  const mz=e.target.closest('[data-mzoom]');if(mz){S.mzoom=mz.dataset.mzoom==='1';S.mzAnim=true;S.msel=null;const y0=$('main').scrollTop;render();$('main').scrollTop=y0;return}
+  const md=e.target.closest('[data-msel]');if(md){S.msel=S.msel===md.dataset.msel?null:md.dataset.msel;const y0=$('main').scrollTop;render();$('main').scrollTop=y0;return}
   const mmb=e.target.closest('[data-mm]');if(mmb){S.m=+mmb.dataset.mm;S.ceMode='M';S.tab='ce';render();return}
   const ac=e.target.closest('[data-acdc]');if(ac){S.cdc=ac.dataset.acdc;render();return}
   const mb=e.target.closest('[data-m]');if(mb){S.m=+mb.dataset.m;render();return}
