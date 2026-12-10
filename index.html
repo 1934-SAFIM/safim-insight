@@ -246,6 +246,8 @@ nav button.on{color:#fff}nav button.on svg{color:var(--acc)}
 .hmap.zt .itp{stroke-width:1px}
 .mtor{cursor:pointer}.mtor .mtring{animation:mtp 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes mtp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.phone,.phone *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.mlab{pointer-events:none}.mhit{fill:transparent}
 .mdot{cursor:pointer}.mdot .mcore{stroke:rgba(255,255,255,.85);stroke-width:1px;vector-effect:non-scaling-stroke}
 .mdot.sel .mcore{stroke:#fff;stroke-width:3px}
 .mex .mcore{stroke:rgba(255,255,255,.9);stroke-width:1.5px}.mex .mrip{animation-duration:3.2s}
@@ -602,7 +604,7 @@ function vMappa(){
     const rmax=Math.max(1,...S2.map(o=>o.r));
     const col=o=>o.d>=0?'var(--pos)':'var(--neg)';
     const dot=(o,k,base,span)=>{const g=GEO[o.x],rr=base+span*Math.sqrt(o.r/rmax),sel=S.msel===o.x;
-      return `<g class="mdot ${sel?'sel':''}" data-msel="${esc(o.x)}"><circle class="mrip" cx="${g[0]}" cy="${g[1]}" r="${rr}" style="fill:${col(o)};animation-delay:${k*0.25}s"/><circle cx="${g[0]}" cy="${g[1]}" r="${rr}" style="fill:${col(o)}" class="mcore"/></g>`};
+      return `<g class="mdot ${sel?'sel':''}" data-msel="${esc(o.x)}"><circle class="mhit" cx="${g[0]}" cy="${g[1]}" r="${Math.max(rr,base>1?14:1.3)}"/><circle class="mrip" cx="${g[0]}" cy="${g[1]}" r="${rr}" style="fill:${col(o)};animation-delay:${k*0.25}s"/><circle cx="${g[0]}" cy="${g[1]}" r="${rr}" style="fill:${col(o)}" class="mcore"/></g>`};
     const main=S2.filter(o=>!TO.includes(o.x)),tor=S2.filter(o=>TO.includes(o.x));
     const lab=(o,dx,dy,anc,fs)=>{const g=GEO[o.x];return `<text x="${g[0]+dx}" y="${g[1]+dy}" text-anchor="${anc}" class="mlab" style="font-size:${fs}px">${esc(g[2])}</text>`};
     const LBL={'08 - GAGLIANICO':[0,-14,'middle'],'07 - TREZZANO':[12,4,'start'],'1001 - BARI':[12,-2,'start'],'13 - MODUGNO':[-10,12,'end'],'1002 - SCALEA':[-12,4,'end']};
