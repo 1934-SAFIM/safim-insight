@@ -475,6 +475,18 @@ const VGRP=code=>({1:'Ricavi',2:'Ricavi',3:'Costi trasporti',4:'Costi magazzino'
 const inAggG=(c,x)=>c==='MLI'?/^10\d\d /.test(x):c==='SAFIM'?!/^10\d\d /.test(x):true;
 const pctf=v=>v==null||!isFinite(v)?'-':v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const sgnk=v=>(v>=0?'+':'')+keur(v);
+function histChart(A,C,sel,fmtAx,ccol){
+  const W=360,Hh=230,pb=24,pt=18,n=12,gw=(W-8)/n,bw=gw*.36;const all=[...A,...C].filter(v=>v!=null&&isFinite(v));if(!all.length)return '';
+  const mx=Math.max(0,...all),mn=Math.min(0,...all),rg=(mx-mn)||1,y=v=>pt+(Hh-pb-pt)*(mx-v)/rg;let s='';
+  [0.5,1].forEach(f=>{const v=mx*f;if(v>0)s+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)" stroke-dasharray="2 4"/>`});
+  const bar=(v,x,fill,op)=>{if(v==null||!isFinite(v))return '';const y0=y(Math.max(v,0)),h=Math.max(Math.abs(y(v)-y(0)),1);return `<rect x="${x}" y="${y0}" width="${bw}" height="${h}" rx="3" style="fill:${fill};opacity:${op}"/>`};
+  for(let i=0;i<n;i++){const x0=4+i*gw,on=i===sel-1,ok=A[i]!=null;
+    s+=`<g ${ok?`data-m="${i+1}" style="cursor:pointer"`:''}><rect x="${x0}" y="0" width="${gw}" height="${Hh}" fill="${on?'var(--chip)':'transparent'}" rx="6"/>`+bar(A[i],x0+gw/2-bw-1,'var(--c-a)',on?1:.82)+bar(C[i],x0+gw/2+1,ccol,on?1:.7)+
+      `<text x="${x0+gw/2}" y="${Hh-7}" text-anchor="middle" font-size="10" font-weight="${on?700:400}" style="fill:${on?'var(--ink)':'var(--c-ax)'}">${MESI[i].slice(0,1)}</text></g>`}
+  s+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--c-zero)"/>`;
+  s+=`<text x="2" y="${pt-6}" font-size="10" style="fill:var(--c-ax)">${fmtAx(mx)}</text>`;
+  return `<svg class="chart" style="height:230px" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">${s}</svg>`;
+}
 function lineChart(A,B,H,sel,fmtAx){
   const W=360,Hh=220,pb=24,pt=12;const all=[...A,...B,...H].filter(v=>v!=null&&isFinite(v));if(!all.length)return '';
   const mx=Math.max(...all),mn=Math.min(0,...all);const y=v=>pt+(Hh-pb-pt)*(mx-v)/((mx-mn)||1);const x=i=>14+i*(W-28)/11;
@@ -649,18 +661,19 @@ function vTrend(){
   const a=g('A',c,m,y),b=g('B',c,m,y),h=g('H',c,m,y),ia=inc('A',c,m,y),ib=inc('B',c,m,y),ih=inc('H',c,m,y);
   const perL=y?'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase():MESI[m-1];
   const neg=(val('B',c,12,code,1)+val('A',c,D.last,code,1))<0;
-  const f=(sc,k)=>pc?inc(sc,c,k+1):(neg?-1:1)*g(sc,c,k+1);
+  const f=(sc,k)=>pc?inc(sc,c,k+1,y?1:0):(neg?-1:1)*g(sc,c,k+1,y?1:0);
   const A=[],B=[],H=[];for(let k=0;k<12;k++){A.push(k<D.last?f('A',k):null);B.push(f('B',k));H.push(f('H',k))}
   const showInc=code!==base;
   let h2=`<div class="hl">VOCE</div><button class="chip hcdc" data-act="voce"><span><b>${esc(nm)}</b> <small style="color:var(--mute);font-weight:400">· ${VGRP(code)}</small></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
   ${ochips([['aper',perL,'Periodo',[{v:'M',l:MESI[m-1]},{v:'Y',l:'Progressivo gen–'+MESI[m-1].slice(0,3).toLowerCase()}],S.aper,v=>{S.aper=v}],
+    ['acmp',S.acmp==='H'?'vs 2025':'vs Budget','Confronta con',[{v:'B',l:'Budget 2026'},{v:'H',l:'Consuntivo 2025'}],S.acmp||'B',v=>{S.acmp=v}],
     showInc&&['apct',pc?'% sui ricavi':'Importi','Valori',[{v:'V',l:'Importi'},{v:'P',l:'% sui '+BASEL[base]}],pc?'P':'V',v=>{S.apct=v==='P'}]])}
   <div class="card ahero"><div class="kl">${esc(nm)} · ${perL} · ${esc(nice(c))}</div><div class="kv2">${keur(a)}</div>
   <div class="row"><span class="pill ${a-b>=0?'pos':'neg'}">${a-b>=0?'▲':'▼'} ${sgnk(a-b)} vs budget</span><span class="pill ${a-h>=0?'pos':'neg'}">${a-h>=0?'▲':'▼'} ${sgnk(a-h)} vs 2025</span></div>
   ${showInc?`<div class="incl"><b>${pctf(ia)}</b> dei ${BASEL[base]} <span>· budget ${pctf(ib)} · 2025 ${pctf(ih)}</span></div>`:''}</div>
   ${empty?`<div class="card"><p class="wsub" style="margin:0">Questa voce non ha importi per <b>${esc(nice(c))}</b> nel 2026: scegline un'altra dal menu Voce.</p></div>`:''}
-  <div class="card" ${empty?'style="display:none"':''}><h2>${pc?'Incidenza sui '+BASEL[base]:'Mese per mese'+(neg?' · costo':'')}</h2>${lineChart(A,B,H,m,pc?pctf:keur)}
-  <div class="legend"><span><i style="background:var(--c-a)"></i>2026</span><span><i style="background:var(--c-b)"></i>Budget</span><span><i style="background:var(--c-h)"></i>2025</span></div></div>`;
+  <div class="card" ${empty?'style="display:none"':''}><h2>${pc?'Incidenza sui '+BASEL[base]:(y?'Progressivo mese per mese':'Mese per mese')+(neg?' · costo':'')}</h2>${histChart(A,S.acmp==='H'?H:B,m,pc?pctf:keur,S.acmp==='H'?'var(--c-h)':'var(--c-b)')}
+  <div class="legend"><span><i style="background:var(--c-a)"></i>2026</span><span><i style="background:${S.acmp==='H'?'var(--c-h)':'var(--c-b)'}"></i>${S.acmp==='H'?'2025':'Budget 2026'}</span><span>tocca un mese per sceglierlo</span></div></div>`;
   // ripartizione per sito / confronto tra siti
   const sites=D.cdc.filter(x=>!AGG.includes(x)&&D.data.A[x]);
   if(AGG.includes(c)){
