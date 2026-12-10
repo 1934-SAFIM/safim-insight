@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://graph.microsoft.com https://login.microsoftonline.com; frame-src https://login.microsoftonline.com; base-uri 'none'; form-action 'none'">
 <meta name="apple-mobile-web-app-title" content="SAFIM Insight">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="msal-browser.min.js"></script>
@@ -635,7 +635,7 @@ function vMappa(){
     const zb=tor.length?(zoom?`<button class="mzb" data-mzoom="0">${CHEV.replace('<svg','<svg style="transform:rotate(90deg)"')} Italia</button><span class="mzt">Provincia di Torino</span>`:''):'';
     const ins=zb;
     const so=S2.concat(EX).find(o=>o.x===S.msel);
-    const info=so?`<div class="minfo"><div><b>${esc(so.l||nice(so.x))}</b><small>Ricavi ${keur(so.r)} · EBIT ${keur(so.e)}${so.tot?'<br>Totale per attività · non si somma ai siti':''}</small></div>${pill(so.d,0)}<button class="ochip on" data-cdc="${esc(so.x)}">P&amp;L</button></div>`:`<p class="wsub" style="margin:6px 2px 0">${tor.length&&!zoom?'Tocca un sito per i numeri · il cerchio per ingrandire':'Tocca un sito per vederne i numeri'}</p>`;
+    const info=so?`<div class="minfo"><div><b>${esc(so.l||nice(so.x))}</b><small>Ricavi ${keur(so.r)} · EBIT ${keur(so.e)}</small></div>${pill(so.d,0)}<button class="ochip on" data-cdc="${esc(so.x)}">P&amp;L</button></div>`:`<p class="wsub" style="margin:6px 2px 0">${tor.length&&!zoom?'Tocca un sito per i numeri · il cerchio per ingrandire':'Tocca un sito per vederne i numeri'}</p>`;
     return `<div class="card mapc"><div class="mrow">${big}${ins}</div>
       <div class="mleg"><span><i style="background:var(--pos)"></i>sopra ${CL}</span><span><i style="background:var(--neg)"></i>sotto ${CL}</span><span>grandezza = ricavi</span></div>${info}</div>`;
   })();
