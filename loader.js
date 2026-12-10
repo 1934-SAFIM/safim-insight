@@ -23,11 +23,11 @@
     const sp = $('splash'), ph = $('app');
     ph.classList.add('intro'); ph.classList.remove('reveal'); sp.classList.remove('map', 'run', 'out');
     sp.style.display = 'grid'; $('scr').setAttribute('width', '0'); void sp.offsetWidth; sp.classList.add('map');
-    let done = false, asked = false; const timers = []; const T0 = 6.6; try { window.tour && window.tour(); } catch (e) {}
-    timers.push(setTimeout(() => { sp.classList.add('run'); timers.push(setTimeout(() => { try { document.getElementById('sca').beginElement() } catch (e) { $('scr').setAttribute('width', '490') } }, 350)) }, T0 * 1000));
+    let done = false, asked = false; const timers = []; const T0 = 3.6; try { window.tour && window.tour(); } catch (e) {}
+    timers.push(setTimeout(() => { sp.classList.add('run'); timers.push(setTimeout(() => { try { document.getElementById('sca').beginElement() } catch (e) { $('scr').setAttribute('width', '490') } }, 200)) }, T0 * 1000));
     const finish = () => { if (done) return; done = true; timers.forEach(clearTimeout); $('loadmsg').classList.remove('on'); sp.classList.add('out'); ph.classList.remove('intro'); ph.classList.add('reveal'); setTimeout(() => { sp.style.display = 'none' }, 560) };
     const end = () => { if (asked) return; asked = true; const t = setTimeout(() => $('loadmsg').classList.add('on'), 400); ready.then(() => { clearTimeout(t); finish() }, () => { clearTimeout(t) }) };
-    sp.onclick = end; timers.push(setTimeout(end, (T0 + 4.4) * 1000));
+    sp.onclick = end; timers.push(setTimeout(end, (T0 + 3.1) * 1000));
   };
 
   /* ---------- schermata di accesso / messaggi ---------- */
