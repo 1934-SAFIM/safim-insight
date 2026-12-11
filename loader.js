@@ -1,4 +1,4 @@
-/* SAFIM Insight — accesso Microsoft e lettura dati da SharePoint (Microsoft Graph).
+/* SAFIM Pulse — accesso Microsoft e lettura dati da SharePoint (Microsoft Graph).
    Nessun dato finanziario è contenuto in questa pagina né salvato sul telefono:
    i numeri vengono letti a ogni apertura, solo in memoria, con i permessi dell'utente. */
 (function () {
@@ -109,7 +109,7 @@
   window.__reload = load;
 
   function fail(e) {
-    if (e && e.noaccess) gate('Accesso non abilitato', `L'account ${account.username} non è ancora abilitato a SAFIM Insight. Chiedi l'abilitazione al controllo di gestione.`, null, null, true);
+    if (e && e.noaccess) gate('Accesso non abilitato', `L'account ${account.username} non è ancora abilitato a SAFIM Pulse. Chiedi l'abilitazione al controllo di gestione.`, null, null, true);
     else if (e && e.nodata) gate('Nessun dato disponibile', 'Per i siti a te abilitati non ci sono ancora dati pubblicati.', 'Riprova', () => location.reload(), true);
     else if (e && (e.status === 401 || e.status === 403)) gate('Permessi insufficienti', 'Il tuo account non ha i permessi di lettura sui dati. Chiedi l\'abilitazione al controllo di gestione.', 'Riprova', () => location.reload(), true);
     else if (e && /interaction_in_progress|redirect/i.test(String(e.errorCode || e.message))) { /* reindirizzamento in corso */ }

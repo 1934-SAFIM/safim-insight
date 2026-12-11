@@ -1,6 +1,6 @@
 {
-  "name": "SAFIM Insight",
-  "short_name": "SAFIM Insight",
+  "name": "SAFIM Pulse",
+  "short_name": "SAFIM Pulse",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
